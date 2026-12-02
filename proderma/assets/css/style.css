@@ -731,3 +731,12 @@ body.offer-open{overflow:hidden}
 .services .service-category-list .service-row:hover .service-arrow{
  background:var(--ivory);border-color:var(--ivory);color:#111;
 }
+
+
+/* Extra footer breathing room so the fixed consultation CTA doesn't crowd the footer edge */
+.footer{
+ padding-bottom:clamp(112px,13vh,150px);
+}
+@media(max-width:520px){
+ .footer{padding-bottom:125px}
+}
