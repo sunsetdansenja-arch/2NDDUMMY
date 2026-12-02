@@ -717,3 +717,17 @@ body.offer-open{overflow:hidden}
  .map-tag small{font-size:9px}
  .map-tag strong{font-size:29px}
 }
+
+
+/* Treatment cards: replace arrow-only circles with clear Consult now labels */
+.services .service-category-list .service-arrow{
+ width:auto;height:auto;min-height:36px;
+ display:inline-flex;align-items:center;justify-content:center;
+ padding:0 17px;border:1px solid var(--gold);
+ border-radius:999px;background:var(--gold);color:#111;
+ font:600 9px/1 var(--sans);letter-spacing:.1em;
+ text-transform:uppercase;white-space:nowrap;
+}
+.services .service-category-list .service-row:hover .service-arrow{
+ background:var(--ivory);border-color:var(--ivory);color:#111;
+}
