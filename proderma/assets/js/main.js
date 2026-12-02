@@ -9,12 +9,12 @@ const nodes=document.querySelectorAll('.reveal');if('IntersectionObserver'in win
 const video=document.getElementById('heroVideo'),still=document.getElementById('heroStill');if(video&&still){const second=new Image();second.src='https://res.cloudinary.com/naqr1mob/image/upload/v1793335220/Luxury_Clinic_Reception_Celebration.png';video.addEventListener('ended',()=>{video.pause();video.style.opacity='0';still.classList.add('show');window.setTimeout(()=>{still.src=second.src},3000);window.setTimeout(()=>{still.classList.remove('show');video.style.opacity='.55';video.currentTime=0;const p=video.play();if(p&&p.catch)p.catch(()=>{})},5000)});video.addEventListener('error',()=>{video.style.display='none';still.classList.add('show')})}
 const range=document.getElementById('baRange'),visual=document.getElementById('baVisual');
 const baBefore=document.getElementById('baBeforeImage'),baAfter=document.getElementById('baAfterImage');
-const baTag=document.getElementById('baTreatmentTag'),baTitle=document.getElementById('baTreatmentTitle');
+const baTag=document.getElementById('baTreatmentTag'),baTitle=document.getElementById('baTreatmentTitle'),baDescription=document.getElementById('baTreatmentDescription');
 const baPrev=document.getElementById('baPrev'),baNext=document.getElementById('baNext'),baCount=document.getElementById('baGalleryCount');
 const galleryItems=[
- {title:'Bebas Jerawat',before:'https://res.cloudinary.com/naqr1mob/image/upload/v1793335190/Clinical_Acne_Skin_Portrait.png',after:'https://res.cloudinary.com/naqr1mob/image/upload/v1793335117/Clearer_Skin_at_the_Dermatology_Clinic.png'},
- {title:'Flek Removal',before:'https://res.cloudinary.com/naqr1mob/image/upload/v1793609642/Detailed_Facial_Skin_Texture_Close-Up.png',after:'https://res.cloudinary.com/naqr1mob/image/upload/v1793609624/Dermatological_Close-Up_Portrait.png'},
- {title:'Filler Area Dagu & Hidung',before:'https://res.cloudinary.com/naqr1mob/image/upload/v1793610057/Clinical_Side-Profile_Portrait.png',after:'https://res.cloudinary.com/naqr1mob/image/upload/v1793609921/Clinical_Side_Profile_with_Skin_Texture.png'}
+ {title:'Bebas Jerawat',before:'https://res.cloudinary.com/naqr1mob/image/upload/v1793335190/Clinical_Acne_Skin_Portrait.png',after:'https://res.cloudinary.com/naqr1mob/image/upload/v1793335117/Clearer_Skin_at_the_Dermatology_Clinic.png',description:'Perawatan difokuskan untuk membantu mengurangi tampilan jerawat dan membuat tekstur kulit terlihat lebih bersih serta merata.'},
+ {title:'Flek Removal',before:'https://res.cloudinary.com/naqr1mob/image/upload/v1793609642/Detailed_Facial_Skin_Texture_Close-Up.png',after:'https://res.cloudinary.com/naqr1mob/image/upload/v1793609624/Dermatological_Close-Up_Portrait.png',description:'Perawatan ditujukan untuk menyamarkan tampilan flek dan membantu warna kulit terlihat lebih merata.'},
+ {title:'Filler Area Dagu & Hidung',before:'https://res.cloudinary.com/naqr1mob/image/upload/v1793610057/Clinical_Side-Profile_Portrait.png',after:'https://res.cloudinary.com/naqr1mob/image/upload/v1793609921/Clinical_Side_Profile_with_Skin_Texture.png',description:'Filler bertujuan membantu mempertegas kontur dagu dan menyeimbangkan proporsi profil wajah sesuai kebutuhan individu.'}
 ];
 let galleryIndex=0;
 const showGalleryItem=(index)=>{
@@ -22,7 +22,7 @@ const showGalleryItem=(index)=>{
  const item=galleryItems[galleryIndex];
  baBefore.src=item.before;baAfter.src=item.after;
  baBefore.alt='Kondisi sebelum treatment '+item.title;baAfter.alt='Kondisi setelah treatment '+item.title;
- baTag.textContent='Treatment · '+item.title;baTitle.textContent=item.title;
+ baTag.textContent='Treatment · '+item.title;baTitle.textContent=item.title;if(baDescription)baDescription.textContent=item.description;
  if(baCount)baCount.textContent=String(galleryIndex+1).padStart(2,'0')+' / '+String(galleryItems.length).padStart(2,'0');
 
  if(range&&visual){range.value='50';visual.style.setProperty('--split','50%')}
