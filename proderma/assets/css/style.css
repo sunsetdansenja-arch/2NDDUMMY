@@ -687,3 +687,33 @@ body.offer-open{overflow:hidden}
  .footer-col h3{font-size:11px;margin-bottom:16px}
  .footer-col a,.footer-col p{font-size:14px;line-height:1.8;margin-bottom:9px}
 }
+
+
+/* Find Us refinement: larger visit copy and centered map label */
+.visit-copy>p{
+ max-width:540px;
+ font-size:clamp(14px,1.2vw,16px);
+ line-height:1.95;
+ color:rgba(248,245,240,.78);
+}
+.map-tag{
+ left:50%;
+ bottom:24px;
+ transform:translateX(-50%);
+ width:min(78%,430px);
+ max-width:430px;
+ padding:22px 28px;
+ text-align:left;
+}
+.map-tag small{font-size:10px;margin-bottom:9px}
+.map-tag strong{font-size:clamp(29px,3.2vw,38px);line-height:1.12}
+@media(max-width:520px){
+ .visit-copy>p{font-size:14px;line-height:1.9}
+ .map-tag{
+  left:50%;bottom:16px;
+  width:calc(100% - 36px);max-width:none;
+  padding:18px 21px;
+ }
+ .map-tag small{font-size:9px}
+ .map-tag strong{font-size:29px}
+}
