@@ -624,3 +624,29 @@ body.offer-open{overflow:hidden}
 .header .menu{color:#5D5148}
 .header .brand img{filter:none!important}
 .hero .hero-still{opacity:.55}
+
+
+/* Combined consultation + discount CTA and larger navigation */
+.header .navlinks a{font-size:12px;letter-spacing:.09em;font-weight:600}
+.header .navlinks{gap:clamp(22px,3.2vw,48px)}
+.header .nav{gap:36px}
+.home-consult-cta.home-consult-offer{
+ left:50%;bottom:clamp(20px,4vh,38px);transform:translateX(-50%);
+ width:max-content;max-width:calc(100vw - 36px);min-width:min(520px,calc(100vw - 36px));
+ padding:18px 30px;gap:24px;border:1px solid #EAE3DA;border-radius:999px;
+ background:#EAE3DA;color:#5D5148;box-shadow:0 14px 42px rgba(0,0,0,.24);
+ font-size:12px;letter-spacing:.055em;line-height:1.35;text-align:left;
+}
+.home-consult-cta.home-consult-offer>span:first-child{display:flex;flex-direction:column;gap:4px}
+.home-consult-cta.home-consult-offer small{font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8A7054}
+.home-consult-cta.home-consult-offer .home-consult-arrow{color:#8A7054;font-size:20px}
+.home-consult-cta.home-consult-offer:hover{background:#F2ECE4;color:#5D5148;transform:translate(-50%,-3px)}
+.home-consult-cta.home-consult-offer.is-scrolling{transform:translate(-50%,16px)}
+@media(max-width:850px){.header .navlinks a{font-size:11px}}
+@media(max-width:650px){
+ .header .navlinks a{font-size:12px}
+ .home-consult-cta.home-consult-offer{min-width:0;width:calc(100vw - 32px);max-width:none;bottom:16px;padding:15px 19px;gap:14px;font-size:10px;letter-spacing:.035em}
+ .home-consult-cta.home-consult-offer small{font-size:8px}
+ .home-consult-cta.home-consult-offer .home-consult-arrow{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){.home-consult-cta.home-consult-offer{transition:none}}
