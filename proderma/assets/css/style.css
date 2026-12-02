@@ -650,3 +650,19 @@ body.offer-open{overflow:hidden}
  .home-consult-cta.home-consult-offer .home-consult-arrow{font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){.home-consult-cta.home-consult-offer{transition:none}}
+
+
+/* Homepage technology section refinements */
+.technology-overlay-content>.eyebrow{
+ justify-content:center;
+ width:fit-content;
+ margin-inline:auto;
+ text-align:center;
+}
+.technology-list>div>span{
+ font-size:13px;
+ letter-spacing:.1em;
+}
+@media(max-width:520px){
+ .technology-list>div>span{font-size:12px}
+}
