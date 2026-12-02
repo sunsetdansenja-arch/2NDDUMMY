@@ -609,3 +609,18 @@ body.offer-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.home-offer-popup,.home-offer-panel,.home-offer-trigger{transition:none}}
 
 .home-offer-trigger.is-scrolling{opacity:0;visibility:hidden;transform:translateY(16px);pointer-events:none}
+
+
+/* Requested homepage refinements: static hero image and header matched to footer */
+.header,.header.sticky{
+ background:#EAE3DA;
+ color:#5D5148;
+ border-bottom:1px solid rgba(116,103,91,.2);
+ box-shadow:none;
+ backdrop-filter:none;
+}
+.header .navlinks a{color:#6F6258}
+.header .navlinks a:hover{color:#A17E50}
+.header .menu{color:#5D5148}
+.header .brand img{filter:none!important}
+.hero .hero-still{opacity:.55}
