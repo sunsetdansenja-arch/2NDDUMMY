@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#26382f">
+  <meta name="description" content="Buat reservasi kunjungan di Klinik Alya Bloom.">
+  <title>Reservasi Online | Klinik Alya Bloom</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="./booking.css">
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/naqr1mob/image/upload/v1793075412/logo_without_texts.png">
+</head>
+<body class="booking-page">
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="../" aria-label="Klinik Alya Bloom"><img src="https://res.cloudinary.com/naqr1mob/image/upload/v1793075413/logo_with_horizontal_texts_allignment.png" alt="Klinik Alya Bloom"></a>
+      <nav class="navlinks booking-nav">
+        <a href="../">Beranda</a><a href="../treatments/">Treatment</a><a href="../contact/">Kontak</a>
+      </nav>
+      <a class="nav-cta btn-a" href="https://wa.me/628131529090" target="_blank" rel="noopener"><span class="btn-label">Butuh bantuan?</span><span class="btn-arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="booking-intro">
+      <div class="wrap booking-intro-inner">
+        <span class="eyebrow">KLINIK ALYA BLOOM · BINJAI</span>
+        <h1 class="display">A moment for<br><em>yourself.</em></h1>
+        <p>Atur kunjungan dan konsultasi bersama tim Alya Bloom. Pilih layanan, dokter, dan jadwal yang tersedia.</p>
+        <div class="booking-meta"><span><i></i> Reservasi online</span><span>·</span><span>Senin–Minggu, 10.00–20.00</span></div>
+      </div>
+      <div class="booking-intro-image" role="img" aria-label="Suasana perawatan Klinik Alya Bloom"></div>
+    </section>
+
+    <section class="booking-shell wrap">
+      <div class="booking-heading">
+        <div><span class="eyebrow">BOOK AN APPOINTMENT</span><h2 class="display">Rencanakan kunjunganmu.</h2></div>
+        <p>Isi beberapa informasi berikut untuk mengajukan reservasi.</p>
+      </div>
+
+      <div class="demo-notice"><span class="demo-dot"></span><div><strong>Preview mode · Data contoh</strong><br><span>Ini visualisasi alur reservasi. Belum mengirim data ke SIM Klinik dan pilihan jadwal di bawah hanya contoh.</span></div></div>
+
+      <form id="bookingForm" class="booking-layout">
+        <div class="booking-form-main">
+          <section class="form-section">
+            <div class="form-section-title"><span>01</span><div><h3>Pilih layanan</h3><p>Tentukan poli yang sesuai dengan kunjunganmu.</p></div></div>
+            <label class="field-label" for="unit">Layanan / Poli <b>*</b></label>
+            <select id="unit" name="unit" required>
+              <option value="">Pilih layanan</option>
+              <option value="DEMO-FACIAL" data-label="Facial & Peeling">Facial & Peeling</option>
+              <option value="DEMO-LASER" data-label="Laser & Energy Based Devices">Laser & Energy Based Devices</option>
+              <option value="DEMO-CONTOUR" data-label="Face & Body Contouring">Face & Body Contouring</option>
+            </select>
+            <p class="field-hint">Daftar di atas contoh. Nanti akan diisi otomatis dari master poli SIM Klinik.</p>
+          </section>
+
+          <section class="form-section">
+            <div class="form-section-title"><span>02</span><div><h3>Dokter & jadwal</h3><p>Pilih dokter dan waktu kunjungan yang sesuai.</p></div></div>
+            <div class="field-grid">
+              <div><label class="field-label" for="doctor">Dokter <b>*</b></label><select id="doctor" name="doctor" required><option value="">Pilih dokter</option><option value="DEMO-1">dr. Alya — contoh</option><option value="DEMO-2">dr. Nadia — contoh</option></select></div>
+              <div><label class="field-label" for="visitDate">Tanggal kunjungan <b>*</b></label><input id="visitDate" name="visitDate" type="date" required></div>
+            </div>
+            <label class="field-label schedule-label">Waktu praktik <b>*</b></label>
+            <div class="schedule-options" id="scheduleOptions">
+              <label class="schedule-option"><input type="radio" name="schedule" value="09:00-12:00" required><span><strong>09.00 – 12.00</strong><small>Contoh jadwal pagi</small></span></label>
+              <label class="schedule-option"><input type="radio" name="schedule" value="13:00-16:00"><span><strong>13.00 – 16.00</strong><small>Contoh jadwal siang</small></span></label>
+              <label class="schedule-option unavailable"><input type="radio" name="schedule" value="16:00-18:00" disabled><span><strong>16.00 – 18.00</strong><small>Contoh kuota penuh</small></span><em>Penuh</em></label>
+            </div>
+            <p class="field-hint">Jadwal dan kuota nantinya berasal dari endpoint jadwal SIM Klinik.</p>
+            <details class="optional-room"><summary>Preferensi ruang praktik <span>Opsional</span></summary><select id="room" name="room"><option value="">Biarkan klinik menentukan ruang</option><option value="DEMO-ROOM-1">Ruang A — contoh</option><option value="DEMO-ROOM-2">Ruang B — contoh</option></select><p class="field-hint">Pilihan ini hanya ditampilkan jika vendor mengaktifkan data ruang dan klinik ingin pasien memilihnya.</p></details>
+          </section>
+
+          <section class="form-section">
+            <div class="form-section-title"><span>03</span><div><h3>Data pasien</h3><p>Masukkan nomor WhatsApp untuk identifikasi pasien.</p></div></div>
+            <div class="field-grid">
+              <div><label class="field-label" for="phone">Nomor WhatsApp <b>*</b></label><input id="phone" name="phone" type="tel" placeholder="Contoh: 081234567890" autocomplete="tel" required></div>
+              <div><label class="field-label" for="patientType">Status pasien <b>*</b></label><select id="patientType" name="patientType" required><option value="new">Pasien baru</option><option value="existing">Sudah pernah berkunjung</option></select></div>
+            </div>
+            <div id="patientLookupNote" class="lookup-note">Untuk pasien lama, sistem akan mencari data rekam medis berdasarkan nomor WhatsApp setelah integrasi aktif.</div>
+            <label class="field-label" for="patientName">Nama lengkap <b>*</b></label>
+            <input id="patientName" name="patientName" type="text" placeholder="Nama sesuai identitas" autocomplete="name" required>
+            <label class="field-label" for="notes">Catatan tambahan <span>Opsional</span></label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Ceritakan kebutuhan atau hal yang ingin dikonsultasikan (opsional)"></textarea>
+          </section>
+        </div>
+
+        <aside class="booking-summary">
+          <span class="eyebrow">YOUR APPOINTMENT</span>
+          <h3>Ringkasan reservasi</h3>
+          <div class="summary-line"><span>Layanan</span><strong id="summaryUnit">Belum dipilih</strong></div>
+          <div class="summary-line"><span>Dokter</span><strong id="summaryDoctor">Belum dipilih</strong></div>
+          <div class="summary-line"><span>Tanggal</span><strong id="summaryDate">Belum dipilih</strong></div>
+          <div class="summary-line"><span>Waktu</span><strong id="summarySchedule">Belum dipilih</strong></div>
+          <div class="summary-line"><span>Ruang</span><strong id="summaryRoom">Ditentukan klinik</strong></div>
+          <div class="summary-divider"></div>
+          <p class="summary-disclaimer">Reservasi akan diproses setelah data dan ketersediaan jadwal berhasil diverifikasi oleh sistem klinik.</p>
+          <label class="consent"><input type="checkbox" id="consent" required><span>Saya menyetujui penggunaan data ini untuk keperluan reservasi dan konfirmasi kunjungan.</span></label>
+          <button class="btn btn-a booking-submit" type="submit"><span class="btn-label">Lanjutkan reservasi</span><span class="btn-arrow" aria-hidden="true">↗</span></button>
+          <a class="summary-help" href="https://wa.me/628131529090" target="_blank" rel="noopener">Perlu bantuan? Hubungi klinik ↗</a>
+        </aside>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap"><div class="footer-top"><a class="footer-logo" href="../"><img src="https://res.cloudinary.com/naqr1mob/image/upload/v1793075413/logo_with_horizontal_texts_allignment.png" alt="Klinik Alya Bloom"></a><nav class="footer-nav"><a href="../treatments/">Treatment</a><a href="../contact/">Kontak</a><a href="../">Beranda</a></nav></div><div class="footer-bottom"><span>© <span data-year></span> Klinik Alya Bloom. Hak cipta dilindungi.</span><span>Binjai, Sumatera Utara</span></div></div></footer>
+
+  <dialog id="demoDialog" class="demo-dialog"><div class="dialog-mark">✓</div><span class="eyebrow">PREVIEW BERHASIL</span><h2 class="display">Alur reservasi siap.</h2><p>Ini hanya simulasi tampilan. Belum ada reservasi yang dikirim ke SIM Klinik.</p><div id="dialogDetails" class="dialog-details"></div><button type="button" id="closeDialog" class="btn btn-a"><span class="btn-label">Mengerti</span><span class="btn-arrow">↗</span></button></dialog>
+  <script src="../assets/js/main.js"></script>
+  <script src="./booking.js"></script>
+</body>
+</html>
