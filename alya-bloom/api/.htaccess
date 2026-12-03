@@ -1,0 +1,7 @@
+# Keep private credentials and implementation files out of direct web access.
+<Files "config.php">
+  Require all denied
+</Files>
+<Files "config.example.php">
+  Require all denied
+</Files>
