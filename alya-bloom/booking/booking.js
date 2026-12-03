@@ -2,11 +2,11 @@
   const $ = id => document.getElementById(id);
   const form = $('bookingForm');
   if (!form) return;
-  const api = '../api/';
+  const api = '../api/index.php';
   const unit = $('unit'), doctor = $('doctor'), date = $('visitDate'), room = $('room');
   const patientType = $('patientType');
   let selectedPatient = null;
-  let currentSchedules = [];
+  let schedules = [];
 
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const showStatus = (message, type='info') => {
@@ -17,150 +17,167 @@
   const request = async (action, params={}, method='GET', body=null) => {
     const url = new URL(api, window.location.href);
     url.searchParams.set('action', action);
-    Object.entries(params).forEach(([k,v]) => { if(v!==undefined && v!==null && v!=='') url.searchParams.set(k,v); });
+    Object.entries(params).forEach(([key,value]) => { if(value!==undefined && value!==null && value!=='') url.searchParams.set(key,value); });
     const response = await fetch(url.toString(), {
       method,
       headers: body ? {'Content-Type':'application/json','Accept':'application/json'} : {'Accept':'application/json'},
       body: body ? JSON.stringify(body) : undefined,
       credentials:'same-origin'
     });
+    const raw = await response.text();
     let data;
-    try { data = await response.json(); } catch { throw new Error('Respons server bukan JSON. Periksa konfigurasi PHP di hosting.'); }
+    try { data = JSON.parse(raw); }
+    catch {
+      const preview = raw.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,180);
+      throw new Error('Backend tidak mengirim JSON (HTTP '+response.status+'). '+(preview || 'Periksa URL endpoint dan error PHP.'));
+    }
     if (!response.ok) {
       const details = data.errors ? Object.values(data.errors).join(' · ') : '';
       throw new Error([data.message || 'Request gagal.', details].filter(Boolean).join(' '));
     }
     return data;
   };
-  const listFrom = response => Array.isArray(response) ? response : (Array.isArray(response?.data) ? response.data : []);
-  const fmtDate = value => {
+  const rowsFrom = response => Array.isArray(response) ? response : (Array.isArray(response?.data) ? response.data : []);
+  const formatDate = value => {
     if(!value) return 'Belum dipilih';
-    const d = new Date(value+'T00:00:00');
-    return new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric'}).format(d);
+    return new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric'}).format(new Date(value+'T00:00:00'));
   };
-  const selectedSchedule = () => form.querySelector('input[name="schedule"]:checked');
+  const chosenSchedule = () => form.querySelector('input[name="schedule"]:checked');
   const updateSummary = () => {
     $('summaryUnit').textContent = unit.selectedOptions[0]?.textContent || 'Belum dipilih';
     $('summaryDoctor').textContent = doctor.selectedOptions[0]?.textContent || 'Belum dipilih';
-    $('summaryDate').textContent = fmtDate(date.value);
-    $('summarySchedule').textContent = selectedSchedule()?.value.replace('-', ' – ') || 'Belum dipilih';
+    $('summaryDate').textContent = formatDate(date.value);
+    $('summarySchedule').textContent = chosenSchedule()?.value.replace('-', ' – ') || 'Belum dipilih';
     $('summaryRoom').textContent = room.value ? room.selectedOptions[0].textContent : 'Ditentukan klinik';
   };
-  const resetSelect = (el, label) => { el.innerHTML = '<option value="">' + escapeHtml(label) + '</option>'; };
+  const resetSelect = (element,label) => { element.innerHTML='<option value="">'+escapeHtml(label)+'</option>'; };
+
   const loadUnits = async () => {
     resetSelect(unit,'Memuat layanan…');
-    const data = await request('units');
-    const rows = listFrom(data);
-    resetSelect(unit,'Pilih layanan');
-    rows.forEach(item => {
-      const opt = document.createElement('option');
-      opt.value = item.kodepos || '';
-      opt.textContent = item.namapost || item.kodepos || 'Layanan';
-      unit.appendChild(opt);
+    const rows=rowsFrom(await request('units'));
+    resetSelect(unit,rows.length?'Pilih layanan':'Tidak ada poli tersedia');
+    rows.forEach(item=>{
+      const option=document.createElement('option');
+      option.value=item.kodepos;
+      option.textContent=item.namapost || item.kodepos;
+      unit.appendChild(option);
     });
-    if(!rows.length) showStatus('Belum ada poli yang dikirim oleh SIM Klinik. Hubungi vendor untuk memeriksa master poli.', 'error');
-    else showStatus('Daftar layanan berhasil dimuat dari SIM Klinik.');
+    if(!rows.length) showStatus('SIM Klinik belum mengembalikan daftar poli. Minta vendor memeriksa master unit untuk kode cabang SKI.','error');
+    else showStatus('Terhubung. Daftar poli berhasil dimuat dari SIM Klinik.');
   };
-  const loadDoctors = async () => {
-    resetSelect(doctor,'Memuat dokter…'); doctor.disabled = true;
+
+  const loadDoctorsAndRooms = async () => {
+    resetSelect(doctor,'Memuat dokter…');
+    doctor.disabled=true;
     resetSelect(room,'Biarkan klinik menentukan ruang');
-    $('scheduleOptions').innerHTML = '<p class="field-hint">Pilih dokter dan tanggal untuk melihat jadwal praktik.</p>';
-    currentSchedules = []; updateSummary();
+    $('scheduleOptions').innerHTML='<p class="field-hint">Pilih dokter dan tanggal untuk melihat jadwal praktik.</p>';
+    schedules=[];
+    updateSummary();
     if(!unit.value) return;
-    const rows = listFrom(await request('doctors',{poli:unit.value}));
-    resetSelect(doctor, rows.length ? 'Pilih dokter' : 'Belum ada dokter di poli ini');
-    rows.forEach(item => {
-      const opt=document.createElement('option');
-      opt.value=item.id;
-      opt.textContent=item.nadokter || 'Dokter';
-      opt.dataset.code=item.kodokter || '';
-      doctor.appendChild(opt);
+    const [doctorResult,roomResult]=await Promise.all([
+      request('doctors',{poli:unit.value}),
+      request('rooms',{poli:unit.value}).catch(error=>({roomError:error.message,data:[]}))
+    ]);
+    const doctors=rowsFrom(doctorResult);
+    resetSelect(doctor,doctors.length?'Pilih dokter':'Belum ada dokter di poli ini');
+    doctors.forEach(item=>{
+      const option=document.createElement('option');
+      option.value=item.id;
+      option.dataset.code=item.kodokter || '';
+      option.textContent=item.nadokter || 'Dokter';
+      doctor.appendChild(option);
     });
-    doctor.disabled = !rows.length;
-    try {
-      const roomRows = listFrom(await request('rooms',{poli:unit.value}));
-      roomRows.forEach(item => {
-        const opt=document.createElement('option');
-        opt.value=item.id;
-        opt.textContent=item.namaruang || item.description || 'Ruang praktik';
-        room.appendChild(opt);
-      });
-      const roomDetails = room.closest('details');
-      if(roomDetails) roomDetails.hidden = roomRows.length===0;
-    } catch (error) {
-      console.warn('Room list unavailable:', error.message);
-    }
+    doctor.disabled=!doctors.length;
+    const rooms=rowsFrom(roomResult);
+    rooms.filter(item=>Number(item.status)===1).forEach(item=>{
+      const option=document.createElement('option');
+      option.value=item.id;
+      option.textContent=item.namaruang || item.description || 'Ruang praktik';
+      room.appendChild(option);
+    });
+    const roomDetails=room.closest('details');
+    if(roomDetails) roomDetails.hidden=!rooms.length;
+    if(roomResult.roomError) console.warn('Daftar ruang tidak tersedia:',roomResult.roomError);
+    updateSummary();
   };
+
   const loadSchedules = async () => {
-    const doctorOpt=doctor.selectedOptions[0];
-    $('scheduleOptions').innerHTML = '<p class="field-hint">Memuat jadwal praktik…</p>';
-    currentSchedules=[];
-    if(!unit.value || !doctor.value || !date.value){$('scheduleOptions').innerHTML='<p class="field-hint">Pilih layanan, dokter, dan tanggal untuk melihat jadwal.</p>';updateSummary();return;}
-    const rows=listFrom(await request('schedules',{doctor_code:doctorOpt.dataset.code,poli:unit.value,date:date.value}));
-    currentSchedules=rows.filter(item => Number(item.status)===1 && item.jammulai && item.jamselesai && !(Number(item.quota_pasien)>0 && Number(item.sisa_kuota)<=0));
-    if(!currentSchedules.length){
-      const msg=rows.some(item=>Number(item.status)!==1)?'Dokter tidak praktik pada tanggal ini.':'Tidak ada jadwal atau kuota tersedia pada tanggal ini.';
-      $('scheduleOptions').innerHTML='<p class="field-hint">'+escapeHtml(msg)+'</p>';
-      updateSummary();return;
+    const doctorOption=doctor.selectedOptions[0];
+    $('scheduleOptions').innerHTML='<p class="field-hint">Memuat jadwal praktik…</p>';
+    schedules=[];
+    if(!unit.value || !doctor.value || !date.value) {
+      $('scheduleOptions').innerHTML='<p class="field-hint">Pilih layanan, dokter, dan tanggal untuk melihat jadwal.</p>';
+      updateSummary(); return;
+    }
+    const rows=rowsFrom(await request('schedules',{doctor_code:doctorOption.dataset.code,poli:unit.value,date:date.value}));
+    schedules=rows.filter(item=>{
+      if(Number(item.status)!==1 || !item.jammulai || !item.jamselesai) return false;
+      return !(Number(item.quota_pasien)>0 && Number(item.sisa_kuota)<=0);
+    });
+    if(!schedules.length) {
+      const statusZero=rows.some(item=>Number(item.status)!==1);
+      $('scheduleOptions').innerHTML='<p class="field-hint">'+(statusZero?'Dokter tidak praktik pada tanggal ini.':'Tidak ada jadwal atau kuota tersedia pada tanggal ini.')+'</p>';
+      updateSummary(); return;
     }
     $('scheduleOptions').innerHTML='';
-    currentSchedules.forEach((item,index)=>{
+    schedules.forEach((item,index)=>{
       const start=String(item.jammulai).slice(0,5), end=String(item.jamselesai).slice(0,5);
-      const value=start+'-'+end;
-      const label=document.createElement('label');
-      label.className='schedule-option';
-      label.innerHTML='<input type="radio" name="schedule" value="'+escapeHtml(value)+'" '+(index===0?'required':'')+'><span><strong>'+escapeHtml(start+' – '+end)+'</strong><small>'+(Number(item.quota_pasien)===0?'Kuota tidak dibatasi':('Sisa kuota: '+escapeHtml(item.sisa_kuota ?? 0)))+'</small></span>';
-      label.querySelector('input').addEventListener('change',updateSummary);
-      $('scheduleOptions').appendChild(label);
+      const option=document.createElement('label');
+      option.className='schedule-option';
+      const quota=Number(item.quota_pasien)===0?'Kuota tidak dibatasi':'Sisa kuota: '+(item.sisa_kuota ?? 0);
+      option.innerHTML='<input type="radio" name="schedule" value="'+escapeHtml(start+'-'+end)+'" '+(index===0?'required':'')+'><span><strong>'+escapeHtml(start+' – '+end)+'</strong><small>'+escapeHtml(quota)+'</small></span>';
+      option.querySelector('input').addEventListener('change',updateSummary);
+      $('scheduleOptions').appendChild(option);
     });
     updateSummary();
   };
+
   const togglePatientType = () => {
     const existing=patientType.value==='existing';
     $('existingPatientTools').hidden=!existing;
     $('newPatientFields').hidden=existing;
     $('patientName').required=!existing;
     selectedPatient=null;
-    if(existing) {
-      $('patientLookupNote').textContent='Cari pasien berdasarkan nomor WhatsApp. Pilih hasil yang sesuai sebelum melanjutkan.';
-      resetSelect($('patientMatches'),'Cari pasien terlebih dahulu');
-    } else {
-      $('patientLookupNote').textContent='Pasien baru: isi data diri. Data akan dikirim ke SIM Klinik saat reservasi.';
-    }
+    resetSelect($('patientMatches'),'Cari pasien terlebih dahulu');
+    $('patientLookupNote').textContent=existing
+      ? 'Masukkan nomor WhatsApp, lalu cari data rekam medis pasien.'
+      : 'Pasien baru: isi nama dan nomor WhatsApp. Data lain dapat dilengkapi secara opsional.';
   };
+
   const findPatient = async () => {
     const phone=$('phone').value.trim();
     if(!phone) throw new Error('Masukkan nomor WhatsApp terlebih dahulu.');
     $('findPatient').disabled=true;
     try {
-      const rows=listFrom(await request('patient-search',{key:'handphone',value:phone}));
+      const rows=rowsFrom(await request('patient-search',{key:'handphone',value:phone}));
       const select=$('patientMatches');
-      resetSelect(select,rows.length?'Pilih data pasien':'Data pasien tidak ditemukan');
+      resetSelect(select,rows.length?'Pilih data pasien':'Pasien tidak ditemukan');
       rows.forEach(item=>{
-        const opt=document.createElement('option');
-        opt.value=item.rekmed;
-        opt.textContent=(item.namapas||'Pasien')+' · '+(item.rekmed||'');
-        select.appendChild(opt);
+        const option=document.createElement('option');
+        option.value=item.rekmed;
+        option.textContent=(item.namapas||'Pasien')+' · '+(item.rekmed||'');
+        select.appendChild(option);
       });
-      if(!rows.length) showStatus('Nomor ini belum ditemukan. Pastikan pasien baru dipilih atau periksa nomor WhatsApp.', 'info');
-      else showStatus('Ditemukan '+rows.length+' data pasien. Pilih data yang benar.');
+      if(!rows.length) showStatus('Data tidak ditemukan. Periksa nomor WhatsApp atau pilih status pasien baru.');
+      else showStatus('Ditemukan '+rows.length+' data. Pilih pasien yang sesuai.');
     } finally { $('findPatient').disabled=false; }
   };
+
   const selectPatient = async () => {
     const rekmed=$('patientMatches').value;
     selectedPatient=null;
     if(!rekmed) return;
-    const response=await request('patient-detail',{rekmed});
-    selectedPatient=response.data || response;
-    $('patientLookupNote').textContent='Pasien terpilih: '+(selectedPatient.namapas||'')+' · '+rekmed+'. Data identitas akan diambil dari rekam medis.';
+    const result=await request('patient-detail',{rekmed});
+    selectedPatient=result.data || result;
+    $('patientLookupNote').textContent='Pasien terpilih: '+(selectedPatient.namapas||rekmed)+'. Data identitas akan diambil dari rekam medis SIM Klinik.';
   };
+
   const submitBooking = async event => {
     event.preventDefault();
     if(!form.reportValidity()) return;
-    const schedule=selectedSchedule();
+    const schedule=chosenSchedule();
     if(!schedule) { showStatus('Pilih jadwal praktik yang tersedia terlebih dahulu.','error'); return; }
     if(patientType.value==='existing' && !selectedPatient) { showStatus('Cari dan pilih data pasien lama terlebih dahulu.','error'); return; }
-    const doctorOpt=doctor.selectedOptions[0];
     const payload={
       poliklinik1:unit.value,
       tanggal:date.value,
@@ -171,7 +188,6 @@
     };
     if(patientType.value==='existing') {
       payload.rekmed=selectedPatient.rekmed;
-      payload.hp=$('phone').value.trim();
     } else {
       payload.namapas=$('patientName').value.trim();
       payload.hp=$('phone').value.trim();
@@ -184,20 +200,20 @@
     button.disabled=true;
     button.querySelector('.btn-label').textContent='Mengirim reservasi…';
     try {
-      const result=await request('booking',{},'POST',payload);
-      const booking=result.data || result;
+      const response=await request('booking',{},'POST',payload);
+      const booking=response.data || response;
       const details=[
         ['Nomor reservasi',booking.noreservasi || '-'],
-        ['Nomor antrean',booking.nomor_antrian_str || booking.nomor_antrian || '-'],
+        ['Nomor antrean',booking.nomor_antrian_str || '-'],
         ['Layanan',unit.selectedOptions[0].textContent],
-        ['Dokter',doctorOpt.textContent],
-        ['Tanggal',fmtDate(date.value)],
+        ['Dokter',doctor.selectedOptions[0].textContent],
+        ['Tanggal',formatDate(date.value)],
         ['Jam praktik',schedule.value.replace('-', ' – ')],
-        ['Nama pasien',booking.namapas || $('patientName').value || selectedPatient?.namapas || '-']
+        ['Nama pasien',booking.namapas || selectedPatient?.namapas || $('patientName').value || '-']
       ];
-      $('dialogDetails').innerHTML=details.map(([k,v])=>'<div><strong>'+escapeHtml(k)+':</strong> '+escapeHtml(v)+'</div>').join('');
+      $('dialogDetails').innerHTML=details.map(([key,value])=>'<div><strong>'+escapeHtml(key)+':</strong> '+escapeHtml(value)+'</div>').join('');
       $('demoDialog').showModal();
-      showStatus('Reservasi berhasil dikirim ke SIM Klinik.');
+      showStatus('Reservasi berhasil tercatat di SIM Klinik.');
     } catch(error) {
       showStatus(error.message,'error');
     } finally {
@@ -205,19 +221,20 @@
       button.querySelector('.btn-label').textContent='Lanjutkan reservasi';
     }
   };
-  const today=new Date();
-  date.min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+
+  const now=new Date();
+  date.min=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
   date.value=date.min;
-  unit.addEventListener('change',()=>loadDoctors().catch(e=>showStatus(e.message,'error')));
-  doctor.addEventListener('change',()=>loadSchedules().catch(e=>showStatus(e.message,'error')));
-  date.addEventListener('change',()=>loadSchedules().catch(e=>showStatus(e.message,'error')));
-  [unit,doctor,date,room].forEach(el=>el.addEventListener('change',updateSummary));
+  unit.addEventListener('change',()=>loadDoctorsAndRooms().catch(error=>showStatus(error.message,'error')));
+  doctor.addEventListener('change',()=>loadSchedules().catch(error=>showStatus(error.message,'error')));
+  date.addEventListener('change',()=>loadSchedules().catch(error=>showStatus(error.message,'error')));
+  [unit,doctor,date,room].forEach(element=>element.addEventListener('change',updateSummary));
   patientType.addEventListener('change',togglePatientType);
-  $('findPatient').addEventListener('click',()=>findPatient().catch(e=>showStatus(e.message,'error')));
-  $('patientMatches').addEventListener('change',()=>selectPatient().catch(e=>showStatus(e.message,'error')));
+  $('findPatient').addEventListener('click',()=>findPatient().catch(error=>showStatus(error.message,'error')));
+  $('patientMatches').addEventListener('change',()=>selectPatient().catch(error=>showStatus(error.message,'error')));
   form.addEventListener('submit',submitBooking);
   $('closeDialog').addEventListener('click',()=>$('demoDialog').close());
   togglePatientType();
   updateSummary();
-  loadUnits().catch(e=>showStatus(e.message,'error'));
+  loadUnits().catch(error=>showStatus(error.message,'error'));
 })();
