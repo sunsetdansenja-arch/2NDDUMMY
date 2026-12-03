@@ -1,0 +1,5 @@
+# Private SIM Klinik credentials (create this file on the hosting server only)
+/alya-bloom/api/config.php
+
+# Local logs and temporary files
+/alya-bloom/api/logs/
