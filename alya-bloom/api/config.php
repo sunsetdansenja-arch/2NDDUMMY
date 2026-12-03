@@ -22,7 +22,7 @@ return [
 
     // Masukkan API Key staging dari vendor di file config.php pada server.
     // Jangan pernah menaruh API Key asli di frontend atau repository publik.
-    'api_key' => 'ISI_API_KEY_STAGING_DI_SERVER',
+    'api_key' => 'ab790f0ebad2caa0cab760a31d893c7f',
 
     // Timeout koneksi dalam detik; nilai ini akan dipakai backend saat dibuat.
     'timeout' => 20,
