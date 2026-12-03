@@ -1,30 +1,49 @@
 # Alya Bloom — SIM Klinik API integration
 
+## Architecture
+The browser talks only to the same-origin PHP proxy at \`/api/index.php\`. The proxy calls the SIM Klinik staging API using the secret \`X-API-Key\` header. The API key is never exposed to browser JavaScript.
+
 ## Files
-- `api/index.php`: server-side proxy for the SIM Klinik API.
-- `api/config.example.php`: safe configuration template only.
-- `api/config.php`: private live config created on the hosting server; intentionally ignored by Git.
-- `booking/`: reservation UI connected to the same-origin PHP proxy.
+- \`api/index.php\`: server-side proxy and request validation.
+- \`api/config.example.php\`: safe configuration template; contains no real key.
+- \`api/config.php\`: private runtime config. Create this on the server or in a private local test environment; never commit it.
+- \`api/.htaccess\`: blocks direct web access to config files.
+- \`booking/\`: reservation UI connected to the PHP proxy.
 
-## Hosting setup
-1. Use PHP 7.4+ (PHP 8.x recommended) with cURL enabled.
-2. Copy `api/config.example.php` to `api/config.php` on the server.
-3. Set the staging API key in `api/config.php`. Do not upload the real key to GitHub.
-4. Keep the existing server-side `api/config.php` when deploying website updates. It is not included in repository exports by design.
-5. Ensure `api/.htaccess` is present to deny direct web access to configuration files.
+## Staging configuration
+The vendor PDF specifies:
+- Base URL: \`https://klinik-kecantikan.sistemkesehatan.id/api/bridging\`
+- API key header: \`X-API-Key\`
+- Clinic code: \`SKI\`
+- Production URL and production key are not yet provided in the PDF.
 
-## Proxy actions used by the booking page
-- `GET /api/?action=units`
-- `GET /api/?action=doctors&poli=...`
-- `GET /api/?action=schedules&doctor_code=...&poli=...&date=YYYY-MM-DD`
-- `GET /api/?action=rooms&poli=...`
-- `GET /api/?action=patient-search&key=handphone&value=...`
-- `GET /api/?action=patient-detail&rekmed=...`
-- `POST /api/?action=booking` with JSON body.
+Create \`api/config.php\` from the template and supply the staging API key through a private channel. Do not commit the populated config file.
 
-The API key is sent from PHP to SIM Klinik in the `X-API-Key` header. It is never sent to browser JavaScript.
+## Proxy endpoints
+- \`GET /api/index.php?action=health\` — local proxy/config health check (does not call vendor).
+- \`GET /api/index.php?action=units\` — A3 master poli.
+- \`GET /api/index.php?action=doctors&poli=KULIT\` — A4 master dokter.
+- \`GET /api/index.php?action=schedules&doctor_code=ABIDR00001&poli=KULIT&date=YYYY-MM-DD\` — A5 jadwal.
+- \`GET /api/index.php?action=rooms&poli=KULIT\` — A6 ruang.
+- \`GET /api/index.php?action=patient-search&key=handphone&value=08...\` — A1 cari pasien.
+- \`GET /api/index.php?action=patient-detail&rekmed=...\` — A2 detail pasien.
+- \`POST /api/index.php?action=booking\` — B1 reservasi.
 
-## Important
-- The documented production base URL and production key were not supplied in the API PDF; this implementation uses the documented staging endpoint.
-- Test in staging before accepting real patient bookings.
-- Booking data includes personal and potentially sensitive patient information. Use HTTPS and restrict hosting/file access.
+## Data mapping based on vendor PDF
+- A3: show \`namapost\`; send \`kodepos\` to A4/A5/B1.
+- A4: show \`nadokter\`; use \`kodokter\` as A5 \`dokterId\`; use numeric \`id\` as B1 \`dokter\`.
+- A5: response is a direct array; show only \`status=1\` schedules with available quota. Send \`jammulai-jamselesai\` as \`jamPraktek\` in HH:MM-HH:MM format.
+- A6: show \`namaruang\`; send numeric \`id\` as B1 \`ruang\`.
+- Existing patient: search by handphone, fetch patient detail, and send only \`rekmed\` (plus optional \`keterangan\`) for B1.
+- New patient: send \`namapas\` and \`hp\`; other identity fields are optional.
+- B1 success: show \`noreservasi\` and \`nomor_antrian_str\`.
+
+## Local validation
+A GitHub Actions workflow checks PHP syntax and JavaScript syntax on relevant changes. This does not prove vendor connectivity or create a live reservation. End-to-end testing requires the private staging API key and a controlled test patient/date approved by the clinic/vendor.
+
+## Hosting deployment (only after staging tests pass)
+1. Upload website and \`api/index.php\`, \`api/.htaccess\`.
+2. Create \`api/config.php\` on the hosting server from the template and add the private staging key.
+3. Enable PHP cURL.
+4. Never overwrite the populated \`api/config.php\` during later website deployments.
+5. Keep HTTPS enabled; patient data is personal and should not be exposed in logs or browser URLs.
