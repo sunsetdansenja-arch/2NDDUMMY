@@ -1,0 +1,27 @@
+name: Validate Alya Bloom booking integration
+
+on:
+  push:
+    paths:
+      - "alya-bloom/api/**"
+      - "alya-bloom/booking/**"
+      - ".github/workflows/validate-alya-booking.yml"
+  pull_request:
+    paths:
+      - "alya-bloom/api/**"
+      - "alya-bloom/booking/**"
+      - ".github/workflows/validate-alya-booking.yml"
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+      - name: Validate PHP syntax
+        run: php -l alya-bloom/api/index.php && php -l alya-bloom/api/config.example.php
+      - name: Validate booking JavaScript syntax
+        run: node --check alya-bloom/booking/booking.js
