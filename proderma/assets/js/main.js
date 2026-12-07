@@ -53,10 +53,15 @@ if(offerTrigger&&offerPopup){
 const treatmentBaModal=document.getElementById('treatmentBeforeAfter');
 if(treatmentBaModal){
  const treatmentBaImages=[
-  {src:'https://res.cloudinary.com/naqr1mob/image/upload/v1796611210/picoway.jpg',name:'picoway.jpg'},
-  {src:'https://res.cloudinary.com/naqr1mob/image/upload/v1796611209/bright_beauty_picoway.jpg',name:'bright_beauty_picoway.jpg'},
+  {src:'https://res.cloudinary.com/naqr1mob/image/upload/v1796611211/treatment_before_after.jpg',name:'treatment_before_after.jpg'},
+  {src:'https://res.cloudinary.com/naqr1mob/image/upload/v1796611211/rutin_treatment_facial.jpg',name:'rutin_treatment_facial.jpg'},
+  {src:'https://res.cloudinary.com/naqr1mob/image/upload/v1796611209/acne_skin_journey.jpg',name:'acne_skin_journey.jpg'},
+  {src:'https://res.cloudinary.com/naqr1mob/image/upload/v1796611209/acne_skin_before_after.jpg',name:'acne_skin_before_after.jpg'},
+  {src:'https://res.cloudinary.com/naqr1mob/image/upload/v1796611209/facial_treatment_rutin.jpg',name:'facial_treatment_rutin.jpg'},
+  {src:'https://res.cloudinary.com/naqr1mob/image/upload/v1796611209/treatment_hempas_bekas_jerawat.jpg',name:'treatment_hempas_bekas_jerawat.jpg'},
+  {src:'https://res.cloudinary.com/naqr1mob/image/upload/v1796611208/treatment_di_klinik_proderma.jpg',name:'treatment_di_klinik_proderma.jpg'},
   {src:'https://res.cloudinary.com/naqr1mob/image/upload/v1796611208/treatment_bye_bye_flek.jpg',name:'treatment_bye_bye_flek.jpg'}
- ];
+
  const image=document.getElementById('treatmentBaImage'),count=document.getElementById('treatmentBaCount'),filename=document.getElementById('treatmentBaFilename');
  const closeButtons=treatmentBaModal.querySelectorAll('[data-ba-close]');let index=0,lastFocus=null;
  const render=()=>{const item=treatmentBaImages[index];image.src=item.src;image.alt='Dokumentasi PicoWay — '+item.name;count.textContent=String(index+1).padStart(2,'0')+' / '+String(treatmentBaImages.length).padStart(2,'0');filename.textContent=item.name};
