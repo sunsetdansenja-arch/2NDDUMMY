@@ -740,3 +740,23 @@ body.offer-open{overflow:hidden}
 @media(max-width:520px){
  .footer{padding-bottom:125px}
 }
+
+
+/* Treatment card trial: focused before/after preview modal */
+.treatment-ba-modal{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:24px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility .25s}
+.treatment-ba-modal.is-open{opacity:1;visibility:visible;pointer-events:auto}
+.treatment-ba-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(18,25,22,.46);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);cursor:pointer}
+.treatment-ba-panel{position:relative;z-index:1;width:min(760px,100%);max-height:calc(100svh - 48px);overflow:auto;background:#f6f2ed;border:1px solid rgba(197,166,111,.7);border-radius:22px;padding:clamp(20px,4vw,38px);box-shadow:0 24px 90px rgba(0,0,0,.28);transform:translateY(12px) scale(.985);transition:transform .25s}
+.treatment-ba-modal.is-open .treatment-ba-panel{transform:translateY(0) scale(1)}
+.treatment-ba-close{position:absolute;right:16px;top:12px;width:38px;height:38px;border:1px solid #d8cdbd;border-radius:50%;background:transparent;color:#29251f;font-size:25px;line-height:1;cursor:pointer}
+.treatment-ba-heading{padding-right:42px;margin-bottom:18px}
+.treatment-ba-heading .eyebrow{font-size:9px;letter-spacing:.16em;color:#9b8057}
+.treatment-ba-heading h2{font-size:clamp(28px,5vw,42px);line-height:1;margin:10px 0;color:#1c2d26}
+.treatment-ba-heading p{font-size:10px;letter-spacing:.12em;color:#82776b;margin:0}
+.treatment-ba-image-wrap{display:grid;place-items:center;min-height:180px;background:#e9e1d6;border-radius:12px;overflow:hidden}
+.treatment-ba-image-wrap img{display:block;width:100%;max-height:min(62svh,620px);object-fit:contain}
+.treatment-ba-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;color:#756a60;font-size:10px;letter-spacing:.08em}
+.treatment-ba-controls button{width:40px;height:40px;flex:0 0 40px;border:1px solid #b9a17d;border-radius:50%;background:transparent;color:#26362e;font-size:18px;cursor:pointer}
+.treatment-ba-controls button:hover{background:#20342b;color:#f6f2ed}
+body.treatment-ba-open{overflow:hidden}
+@media(max-width:520px){.treatment-ba-modal{padding:12px}.treatment-ba-panel{max-height:calc(100svh - 24px);padding:20px 14px;border-radius:16px}.treatment-ba-image-wrap img{max-height:64svh}.treatment-ba-heading h2{font-size:30px}}
