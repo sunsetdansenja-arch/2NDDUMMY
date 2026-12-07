@@ -1,27 +1,651 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prank Adunnn!</title>
-  <style>
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#071b18;color:#f4f0e6;font-family:Arial,sans-serif;text-align:center}
-    main{max-width:720px}
-    .eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#8bd4b0}
-    h1{font-size:clamp(3rem,12vw,7rem);line-height:.95;margin:22px 0;color:#b7f7d5}
-    p{font-size:clamp(1.2rem,4vw,2rem);margin:0;color:#f4f0e6}
-    .wave{font-size:3rem;margin-top:30px}
-    small{display:block;margin-top:48px;color:#9bb3a8}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAMPUUK SURF SCHOOL — Surf Academy & Local Wave Guide Aceh (Est. 2011)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-paper: #F5F2EB;
+            --color-navy: #1B365D;
+            --color-coral: #D94E34;
+            --color-cream: #EFECE6;
+            --color-dark: #2B2927;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-paper);
+            color: var(--color-dark);
+            background-image: radial-gradient(#1B365D 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+        }
+
+        .font-serif-editorial {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .font-script {
+            font-family: 'Caveat', cursive;
+        }
+
+        .font-mono-code {
+            font-family: 'Space Mono', monospace;
+        }
+
+        .glass-nav {
+            background: rgba(245, 242, 235, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
 </head>
-<body>
-  <main>
-    <div class="eyebrow">Lampuuk Surf School presents</div>
-    <h1>PRANK ADUNNN….</h1>
-    <p>FROM DAUSSSS 🤙</p>
-    <div class="wave">🏄‍♂️ 🌊 😂</div>
-    <small>Tenang Don, website lu aman. Ini cuma prank sebentar.</small>
-  </main>
+<body class="antialiased selection:bg-[#D94E34] selection:text-white">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-50 glass-nav border-b-2 border-[#1B365D] transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center space-x-3">
+                    <a href="#" class="group flex items-center space-x-2">
+                        <div class="bg-[#1B365D] text-[#F5F2EB] font-serif-editorial text-xl sm:text-2xl font-black px-4 py-1.5 border-2 border-[#1B365D] shadow-[3px_3px_0px_#D94E34] tracking-tighter transition-transform group-hover:scale-105">
+                            LAMPUUK SURF SCHOOL
+                        </div>
+                    </a>
+                    <span class="hidden sm:inline-block bg-[#D94E34] text-white text-[10px] font-mono-code font-bold tracking-widest uppercase px-2.5 py-1 rounded-none border border-[#1B365D] shadow-sm">
+                        EST. 2011
+                    </span>
+                </div>
+
+                <nav class="hidden md:flex items-center space-x-8 text-xs font-mono-code uppercase tracking-widest font-bold text-[#1B365D]">
+                    <a href="#about" class="hover:text-[#D94E34] transition-colors relative py-1 border-b-2 border-transparent hover:border-[#D94E34]">
+                        <span class="hidden" data-lang-id>Tentang</span>
+                        <span data-lang-en class="">About</span>
+                    </a>
+                    <a href="#services" class="hover:text-[#D94E34] transition-colors relative py-1 border-b-2 border-transparent hover:border-[#D94E34]">
+                        <span class="hidden" data-lang-id>Layanan & Harga</span>
+                        <span data-lang-en class="">Packages & Rates</span>
+                    </a>
+                    <a href="#spots" class="hover:text-[#D94E34] transition-colors relative py-1 border-b-2 border-transparent hover:border-[#D94E34]">
+                        <span class="hidden" data-lang-id>Surf Spots</span>
+                        <span data-lang-en class="">Surf Spots</span>
+                    </a>
+                    <a href="#consultation" class="hover:text-[#D94E34] transition-colors relative py-1 border-b-2 border-transparent hover:border-[#D94E34]">
+                        <span class="hidden" data-lang-id>Konsultasi</span>
+                        <span data-lang-en class="">Consultation</span>
+                    </a>
+                </nav>
+
+                <div class="flex items-center space-x-4">
+                    <div class="bg-white p-1 flex items-center border-2 border-[#1B365D] shadow-[2px_2px_0px_#1B365D]">
+                        <button id="btn-lang-en" onclick="setLanguage('en')" class="px-3 py-1 text-xs font-mono-code font-bold transition-all bg-[#1B365D] text-white">
+                            EN
+                        </button>
+                        <button id="btn-lang-id" onclick="setLanguage('id')" class="px-3 py-1 text-xs font-mono-code font-bold transition-all text-[#1B365D] hover:text-[#D94E34]">
+                            ID
+                        </button>
+                    </div>
+
+                    <a id="nav-wa-cta" href="https://wa.me/6281360418440?text=Halo%20Lampuuk%20Surf%20School,%20saya%20ingin%20bertanya%20mengenai%20bimbingan%20selancar" target="_blank" class="hidden lg:inline-flex items-center space-x-2 bg-[#D94E34] text-white px-5 py-2.5 text-xs font-mono-code font-bold uppercase tracking-wider hover:bg-[#1B365D] transition-all border-2 border-[#1B365D] shadow-[3px_3px_0px_#1B365D]">
+                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                        <span class="hidden" data-lang-id>Chat Adon</span>
+                        <span data-lang-en class="">Chat Adon</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION: PROFIL COACH KE PALING ATAS -->
+    <section class="relative pt-10 pb-20 overflow-hidden border-b-4 border-[#1B365D]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- PROFIL COACH PHOTO (PALING ATAS / KIRI KETIKA DESKTOP) -->
+                <div class="lg:col-span-5 relative space-y-6">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <div class="relative bg-white p-5 border-4 border-[#1B365D] shadow-[10px_10px_0px_#1B365D] rotate-1">
+                            <div class="relative h-[420px] bg-[#1B365D] overflow-hidden flex items-center justify-center text-[#F5F2EB] border-2 border-[#1B365D]">
+                                <!-- RAW GITHUB LINK: PROFIL ADON -->
+                                <img src="https://raw.githubusercontent.com/sunsetdansenja-arch/2NDDUMMY/main/adun%20assests/profil%20adun.png" alt="Coach Adon - Lampuuk Surf School" class="object-cover w-full h-full opacity-95 hover:scale-105 transition-transform duration-500" style="object-position: 70% center;">
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#1B365D]/90 via-transparent to-transparent"></div>
+                                <div class="absolute bottom-4 left-4 right-4 text-white">
+                                    <p class="font-script text-2xl leading-snug hidden" data-lang-id>"Bimbingan 1-on-1 langsung di air, membangun rasa percaya diri di atas ombak."</p>
+                                    <p class="font-script text-2xl leading-snug" data-lang-en>"1-on-1 guidance directly in the water, building complete confidence on the waves."</p>
+                                    <span class="text-[10px] font-mono-code uppercase tracking-widest text-[#F5F2EB]/90 mt-1 block">— Coach Adon (Founder)</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 flex justify-between items-center text-xs font-mono-code text-[#1B365D] pt-2 border-t-2 border-dashed border-[#1B365D]">
+                                <span class="font-bold">LAMPUUK SURF SCHOOL</span>
+                                <span class="bg-[#D94E34] text-white px-2 py-0.5 font-bold">COACH: ADON</span>
+                            </div>
+                        </div>
+
+                        <div class="absolute -top-6 -right-6 bg-[#D94E34] text-white rounded-full w-28 h-28 flex flex-col items-center justify-center text-center p-2 border-4 border-[#1B365D] shadow-lg rotate-12">
+                            <i class="fa-solid fa-certificate text-lg mb-0.5"></i>
+                            <span class="text-[9px] font-mono-code font-black uppercase tracking-tighter leading-tight">1st Surf School in Aceh</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 border-2 border-[#1B365D] shadow-[4px_4px_0px_#1B365D] relative">
+                        <div class="absolute -top-3 left-4 bg-[#1B365D] text-white px-3 py-0.5 text-[10px] font-mono-code uppercase tracking-widest font-bold">
+                            PHILOSOPHY
+                        </div>
+                        <p class="text-xs sm:text-sm text-[#2B2927] leading-relaxed font-medium pt-1">
+                            <span class="hidden" data-lang-id>Lebih dari 15 tahun pengalaman mengajar. Dampingan person-to-person langsung oleh Coach Adon, melatih pemula hingga mahir menaklukkan spot ombak eksotis Aceh.</span>
+                            <span data-lang-en class="">Over 15 years of coaching experience. Direct step-by-step person-to-person guidance by Coach Adon, taking you from a beginner to riding waves across Aceh’s exotic spots.</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- DESKRIPSI UTAMA & HEADING -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center space-x-2 border-2 border-[#1B365D] bg-white px-4 py-1.5 shadow-[2px_2px_0px_#1B365D]">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#D94E34] animate-pulse"></span>
+                        <span class="text-xs uppercase font-mono-code font-bold tracking-wider text-[#1B365D] hidden" data-lang-id>The First Surf School in Aceh • Est. 2011</span>
+                        <span class="text-xs uppercase font-mono-code font-bold tracking-wider text-[#1B365D]" data-lang-en>The First Surf School in Aceh • Est. 2011</span>
+                    </div>
+
+                    <div class="relative">
+                        <span class="font-script text-3xl sm:text-4xl text-[#D94E34] block -mb-2 rotate-[-2deg]">Surf School Pioneer in the Veranda of Mecca</span>
+                        <h1 class="text-4xl sm:text-6xl font-serif-editorial font-bold text-[#1B365D] leading-tight">
+                            <span class="hidden" data-lang-id>Lampuuk Surf School</span>
+                            <span data-lang-en class="">Lampuuk Surf School</span>
+                            <span class="block italic font-normal text-[#D94E34] text-2xl sm:text-4xl mt-3 font-serif-editorial">
+                                <span class="hidden" data-lang-id>Sekolah surfing pertama di Aceh, bisa berdiri di papan selancar sejak sesi pertama.</span>
+                                <span data-lang-en class="">The first surf school in Aceh, standing up on your board right from session one.</span>
+                            </span>
+                        </h1>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-[#2B2927] leading-relaxed font-medium">
+                        <span class="hidden" data-lang-id>Didirikan sejak tahun 2011 oleh Coach Adon, Lampuuk Surf School menjadi sekolah selancar pionir di Aceh. Menyediakan bimbingan aman, profesional, dan menyenangkan untuk peselancar lokal maupun mancanegara.</span>
+                        <span data-lang-en class="">Established in 2011 by Coach Adon, Lampuuk Surf School is the pioneer surf academy in Aceh. Providing safe, professional, and fun coaching for domestic and international surfers.</span>
+                    </p>
+
+                    <div class="grid grid-cols-3 gap-4 pt-4 border-t-2 border-dashed border-[#1B365D]/40 max-w-lg">
+                        <div class="bg-white p-3 border-2 border-[#1B365D] shadow-[2px_2px_0px_#1B365D]">
+                            <span class="block text-2xl font-black text-[#1B365D] font-mono-code">15+</span>
+                            <span class="text-[10px] uppercase font-mono-code tracking-wider text-[#2B2927]/80 font-bold hidden" data-lang-id>Tahun Pengalaman</span>
+                            <span class="text-[10px] uppercase font-mono-code tracking-wider text-[#2B2927]/80 font-bold" data-lang-en>Years Experience</span>
+                        </div>
+                        <div class="bg-white p-3 border-2 border-[#1B365D] shadow-[2px_2px_0px_#1B365D]">
+                            <span class="block text-2xl font-black text-[#1B365D] font-mono-code">1-on-1</span>
+                            <span class="text-[10px] uppercase font-mono-code tracking-wider text-[#2B2927]/80 font-bold hidden" data-lang-id>Bimbingan Personal</span>
+                            <span class="text-[10px] uppercase font-mono-code tracking-wider text-[#2B2927]/80 font-bold" data-lang-en>Personal Coaching</span>
+                        </div>
+                        <div class="bg-white p-3 border-2 border-[#1B365D] shadow-[2px_2px_0px_#1B365D]">
+                            <span class="block text-2xl font-black text-[#1B365D] font-mono-code">100%</span>
+                            <span class="text-[10px] uppercase font-mono-code tracking-wider text-[#2B2927]/80 font-bold hidden" data-lang-id>Peralatan Siap</span>
+                            <span class="text-[10px] uppercase font-mono-code tracking-wider text-[#2B2927]/80 font-bold" data-lang-en>Gear Included</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 flex flex-wrap gap-4">
+                        <a href="#services" class="bg-[#1B365D] text-[#F5F2EB] px-8 py-4 font-mono-code font-bold uppercase text-xs tracking-widest hover:bg-[#D94E34] transition-all border-2 border-[#1B365D] shadow-[4px_4px_0px_#D94E34] flex items-center space-x-3">
+                            <span class="hidden" data-lang-id>Pilih Paket Belajar</span>
+                            <span data-lang-en class="">Explore Lesson Packages</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#spots" class="bg-white border-2 border-[#1B365D] text-[#1B365D] px-6 py-4 font-mono-code font-bold uppercase text-xs tracking-widest hover:bg-[#1B365D] hover:text-[#F5F2EB] transition-all shadow-[4px_4px_0px_#1B365D] flex items-center space-x-2">
+                            <span class="hidden" data-lang-id>Lihat Spot Ombak</span>
+                            <span data-lang-en class="">View Surf Spots</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-16 bg-[#EFECE6] border-b-2 border-[#1B365D]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="font-script text-3xl text-[#D94E34] block">Key Advantages</span>
+                <h2 class="text-xs font-mono-code uppercase tracking-widest text-[#1B365D] font-bold mb-1">PIONEER SURF ACADEMY</h2>
+                <h3 class="text-3xl sm:text-4xl font-serif-editorial font-bold text-[#1B365D]">
+                    <span class="hidden" data-lang-id>Mengapa Belajar di Lampuuk Surf School?</span>
+                    <span data-lang-en class="">Why Choose Lampuuk Surf School?</span>
+                </h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 border-4 border-[#1B365D] shadow-[6px_6px_0px_#1B365D] relative group hover:translate-y-[-2px] transition-transform">
+                    <div class="w-14 h-14 bg-[#1B365D] text-white flex items-center justify-center text-2xl mb-6 border-2 border-[#1B365D] shadow-[2px_2px_0px_#D94E34]">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h4 class="font-serif-editorial font-bold text-2xl text-[#1B365D] mb-3">First in Aceh (2011)</h4>
+                    <p class="text-xs text-[#2B2927] leading-relaxed">
+                        <span class="hidden" data-lang-id>Sebagai sekolah surfing pertama di Aceh sejak 2011, kami memiliki histori panjang dan pemahaman paling mendalam tentang semua karakter ombak pesisir Aceh.</span>
+                        <span data-lang-en class="">As the first surf school in Aceh since 2011, we hold deep local history and an intimate understanding of Aceh's coastal wave dynamics.</span>
+                    </p>
+                </div>
+
+                <div class="bg-white p-8 border-4 border-[#1B365D] shadow-[6px_6px_0px_#D94E34] relative group hover:translate-y-[-2px] transition-transform">
+                    <div class="w-14 h-14 bg-[#D94E34] text-white flex items-center justify-center text-2xl mb-6 border-2 border-[#1B365D] shadow-[2px_2px_0px_#1B365D]">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <h4 class="font-serif-editorial font-bold text-2xl text-[#1B365D] mb-3">1-on-1 Personal Guide</h4>
+                    <p class="text-xs text-[#2B2927] leading-relaxed">
+                        <span class="hidden" data-lang-id>Pendampingan penuh secara personal. Coach Adon berada langsung di samping Anda di dalam air untuk memastikan keamanan dan kemajuan teknik secara presisi.</span>
+                        <span data-lang-en class="">Full 1-on-1 personal coaching. Coach Adon stays right beside you in the water, ensuring maximum safety and rapid technical progress.</span>
+                    </p>
+                </div>
+
+                <div class="bg-white p-8 border-4 border-[#1B365D] shadow-[6px_6px_0px_#1B365D] relative group hover:translate-y-[-2px] transition-transform">
+                    <div class="w-14 h-14 bg-[#1B365D] text-white flex items-center justify-center text-2xl mb-6 border-2 border-[#1B365D] shadow-[2px_2px_0px_#D94E34]">
+                        <i class="fa-solid fa-toolbox"></i>
+                    </div>
+                    <h4 class="font-serif-editorial font-bold text-2xl text-[#1B365D] mb-3">Complete Gear</h4>
+                    <p class="text-xs text-[#2B2927] leading-relaxed">
+                        <span class="hidden" data-lang-id>Anda tidak perlu membawa peralatan sendiri. Papan selancar profesional, rashguard, dan perlengkapan keamanan sudah disediakan lengkap.</span>
+                        <span data-lang-en class="">No gear required. High-quality surfboards, rashguards, and full safety gear are fully provided for all sessions.</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES / PRICING MATRIX -->
+    <section id="services" class="py-20 relative border-b-2 border-[#1B365D]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b-4 border-[#1B365D] pb-6">
+                <div>
+                    <span class="font-script text-3xl text-[#D94E34] block">Investment & Package Options</span>
+                    <span class="text-xs font-mono-code uppercase tracking-widest text-[#1B365D] font-bold block mb-1">PRICING MATRIX</span>
+                    <h2 class="text-3xl sm:text-5xl font-serif-editorial font-bold text-[#1B365D]">
+                        <span class="hidden" data-lang-id>Layanan & Skema Tarif</span>
+                        <span data-lang-en class="">Coaching & Trip Packages</span>
+                    </h2>
+                </div>
+                <div class="mt-4 md:mt-0 flex items-center space-x-2 bg-white px-4 py-2 border-2 border-[#1B365D] shadow-[3px_3px_0px_#1B365D]">
+                    <span class="w-3 h-3 rounded-full bg-[#D94E34]"></span>
+                    <span class="text-xs font-mono-code text-[#1B365D] uppercase font-bold" id="mode-indicator-text">MODE LOKAL (IDR)</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+                
+                <div class="bg-white border-4 border-[#1B365D] p-8 flex flex-col justify-between shadow-[8px_8px_0px_#1B365D] relative">
+                    <div class="absolute -top-4 left-6 bg-[#1B365D] text-white text-[10px] font-mono-code uppercase tracking-widest px-4 py-1 border border-[#1B365D] font-bold">
+                        MOST POPULAR
+                    </div>
+
+                    <div>
+                        <div class="mb-6 pt-2">
+                            <h3 class="text-2xl font-serif-editorial font-bold text-[#1B365D]">Single Session</h3>
+                            <p class="text-xs text-[#2B2927]/80 font-mono-code font-bold mt-1 hidden" data-lang-id>Single Session (2 Jam)</p>
+                            <p class="text-xs text-[#2B2927]/80 font-mono-code font-bold mt-1" data-lang-en>Single Session (2 Hours)</p>
+                        </div>
+
+                        <div class="bg-[#EFECE6] p-4 border-l-4 border-[#1B365D] mb-6 border-2 border-[#1B365D]">
+                            <span class="text-3xl font-black text-[#1B365D] font-mono-code" id="price-lesson-single">Rp 300.000</span>
+                            <span class="text-xs text-[#2B2927] block font-mono-code font-bold mt-1" id="sub-lesson-single">/ sesi (Lokal)</span>
+                        </div>
+
+                        <ul class="space-y-3 text-xs text-[#2B2927] mb-8 font-medium">
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-[#D94E34] mt-0.5 mr-2 text.sm"></i>
+                                <span class="hidden" data-lang-id>Pelatihan Person-to-Person bersama Coach Adon</span>
+                                <span data-lang-en class="">Direct 1-on-1 coaching with Coach Adon</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-[#D94E34] mt-0.5 mr-2 text.sm"></i>
+                                <span class="hidden" data-lang-id>Sudah termasuk papan selancar & seluruh peralatan</span>
+                                <span data-lang-en class="">Includes surfboard & full safety gear</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-[#D94E34] mt-0.5 mr-2 text.sm"></i>
+                                <span class="hidden" data-lang-id>Teori dasar di darat + Eksekusi di air</span>
+                                <span data-lang-en class="">Ocean safety theory & in-water execution</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <a id="btn-book-single" href="#" target="_blank" class="w-full bg-[#1B365D] text-white text-center py-3.5 font-mono-code font-bold uppercase text-xs tracking-widest hover:bg-[#D94E34] transition-colors border-2 border-[#1B365D] shadow-[3px_3px_0px_#1B365D] block">
+                        <span class="hidden" data-lang-id>Booking Single Session</span>
+                        <span data-lang-en class="">Book Single Session</span>
+                    </a>
+                </div>
+
+                <div id="card-weekly-package" class="bg-white border-4 border-[#1B365D] p-8 flex flex-col justify-between shadow-[8px_8px_0px_#D94E34] relative">
+                    <div class="absolute -top-4 left-6 bg-[#D94E34] text-white text-[10px] font-mono-code uppercase tracking-widest px-4 py-1 border border-[#1B365D] font-bold">
+                        BEST VALUE (LOCAL)
+                    </div>
+
+                    <div>
+                        <div class="mb-6 pt-2">
+                            <h3 class="text-2xl font-serif-editorial font-bold text-[#1B365D]">Weekly Package</h3>
+                            <p class="text-xs text-[#2B2927]/80 font-mono-code font-bold mt-1 hidden" data-lang-id>Paket Intensif (7 Sesi)</p>
+                            <p class="text-xs text-[#2B2927]/80 font-mono-code font-bold mt-1" data-lang-en>Weekly Package (7 Sessions)</p>
+                        </div>
+
+                        <div class="bg-[#EFECE6] p-4 border-l-4 border-[#D94E34] mb-6 border-2 border-[#1B365D]">
+                            <span class="text-3xl font-black text-[#1B365D] font-mono-code">Rp 1.800.000</span>
+                            <span class="text-xs text-[#2B2927] block font-mono-code font-bold mt-1 hidden" data-lang-id>/ 7 sesi x 2 jam</span>
+                            <span class="text-xs text-[#2B2927] block font-mono-code font-bold mt-1" data-lang-en>/ 7 sessions x 2 hours</span>
+                        </div>
+
+                        <ul class="space-y-3 text-xs text-[#2B2927] mb-8 font-medium">
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-[#D94E34] mt-0.5 mr-2 text.sm"></i>
+                                <span class="hidden" data-lang-id>Total 7 sesi x 2 jam pelatihan personal</span>
+                                <span data-lang-en class="">Total 7 sessions x 2 hours of personal coaching</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-[#D94E34] mt-0.5 mr-2 text.sm"></i>
+                                <span class="hidden" data-lang-id>Jadwal latihan fleksibel menyesuaikan waktu Anda</span>
+                                <span data-lang-en class="">Flexible session scheduling to match your timing</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-[#D94E34] mt-0.5 mr-2 text.sm"></i>
+                                <span class="hidden" data-lang-id>Evaluasi perkembangan teknik selancar bertahap</span>
+                                <span data-lang-en class="">Step-by-step technical progression evaluation</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-[#D94E34] mt-0.5 mr-2 text.sm"></i>
+                                <span class="hidden" data-lang-id>Hemat hingga Rp 300.000 dibanding sesi harian</span>
+                                <span data-lang-en class="">Save up to Rp 300,000 compared to daily sessions</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <a id="btn-book-weekly" href="https://wa.me/6281360418440?text=Halo%20Lampuuk%20Surf%20School,%20saya%20mau%20booking%20Weekly%20Package%20(Rp1.800.000)" target="_blank" class="w-full bg-[#D94E34] text-white text-center py-3.5 font-mono-code font-bold uppercase text-xs tracking-widest hover:bg-[#1B365D] transition-colors border-2 border-[#1B365D] shadow-[3px_3px_0px_#1B365D] block">
+                        <span class="hidden" data-lang-id>Booking Weekly Package</span>
+                        <span data-lang-en class="">Book Weekly Package</span>
+                    </a>
+                </div>
+
+                <div class="bg-white border-4 border-[#1B365D] p-8 flex flex-col justify-between shadow-[8px_8px_0px_#1B365D] relative md:col-span-1">
+                    <div class="absolute -top-4 left-6 bg-[#1B365D] text-white text-[10px] font-mono-code uppercase tracking-widest px-4 py-1 border border-[#1B365D] font-bold">
+                        EXPLORE ACEH WAVES
+                    </div>
+
+                    <div>
+                        <div class="mb-6 pt-2">
+                            <h3 class="text-2xl font-serif-editorial font-bold text-[#1B365D]">Surf Trip</h3>
+                            <p class="text-xs text-[#2B2927]/80 font-mono-code font-bold mt-1 hidden" data-lang-id>Destinasi: Saney Beach & Lhoong</p>
+                            <p class="text-xs text-[#2B2927]/80 font-mono-code font-bold mt-1" data-lang-en>Destinations: Saney Beach & Lhoong</p>
+                        </div>
+
+                        <div class="space-y-4 mb-6">
+                            <div class="bg-[#EFECE6] p-4 border-l-4 border-[#1B365D] border-2 border-[#1B365D]">
+                                <span class="text-xs font-mono-code font-bold text-[#1B365D] block uppercase hidden" data-lang-id>Option A (Trip Only)</span>
+                                <span class="text-xs font-mono-code font-bold text-[#1B365D] block uppercase" data-lang-en>Option A (Trip Only)</span>
+                                <span class="text-2xl font-black text-[#1B365D] font-mono-code" id="price-trip-a">Rp 500.000</span>
+                                <span class="text-[10px] font-mono-code text-[#2B2927] font-bold block mt-1 hidden" data-lang-id>Fasilitas Motor, Guide, Mineral & Snack</span>
+                                <span class="text-[10px] font-mono-code text-[#2B2927] font-bold block mt-1" data-lang-en>Includes Scooter, Guide, Water & Snack</span>
+                            </div>
+
+                            <div class="bg-[#EFECE6] p-4 border-l-4 border-[#D94E34] border-2 border-[#1B365D]">
+                                <span class="text-xs font-mono-code font-bold text-[#D94E34] block uppercase hidden" data-lang-id>Option B (+ 1 Sesi Belajar)</span>
+                                <span class="text-xs font-mono-code font-bold text-[#D94E34] block uppercase" data-lang-en>Option B (+ 1 Surf Lesson)</span>
+                                <span class="text-2xl font-black text-[#1B365D] font-mono-code" id="price-trip-b">Rp 800.000</span>
+                                <span class="text-[10px] font-mono-code text-[#2B2927] font-bold block mt-1 hidden" data-lang-id>Motor, Guide, 1x Belajar, Mineral & Snack</span>
+                                <span class="text-[10px] font-mono-code text-[#2B2927] font-bold block mt-1" data-lang-en>Scooter, Guide, 1x Lesson, Water & Snack</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <a id="btn-book-trip-a" href="#" target="_blank" class="w-full bg-white text-[#1B365D] border-2 border-[#1B365D] text-center py-2.5 font-mono-code font-bold uppercase text-[11px] tracking-widest hover:bg-[#1B365D] hover:text-white transition-colors shadow-[2px_2px_0px_#1B365D] block">
+                            <span class="hidden" data-lang-id>Book Trip Option A</span>
+                            <span data-lang-en class="">Book Trip Option A</span>
+                        </a>
+                        <a id="btn-book-trip-b" href="#" target="_blank" class="w-full bg-[#1B365D] text-white text-center py-2.5 font-mono-code font-bold uppercase text-[11px] tracking-widest hover:bg-[#D94E34] transition-colors border-2 border-[#1B365D] shadow-[2px_2px_0px_#1B365D] block">
+                            <span class="hidden" data-lang-id>Book Trip Option B</span>
+                            <span data-lang-en class="">Book Trip Option B</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SURF SPOTS SECTION: UPDATED WITH RAW GITHUB LINKS -->
+    <section id="spots" class="py-20 bg-[#EFECE6] border-b-2 border-[#1B365D]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="font-script text-3xl text-[#D94E34] block">Favorite Destinations</span>
+                <span class="text-xs font-mono-code uppercase tracking-widest text-[#1B365D] font-bold block mb-1">ACEH WAVE MAP</span>
+                <h2 class="text-3xl sm:text-5xl font-serif-editorial font-bold text-[#1B365D]">
+                    <span class="hidden" data-lang-id>Katalog Spot Ombak Unggulan</span>
+                    <span data-lang-en class="">Featured Surf Spot Destinations</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-[#2B2927] mt-3 font-medium">
+                    <span class="hidden" data-lang-id>Disesuaikan dengan tingkat pengalaman dan kondisi angin/pasang surut harian.</span>
+                    <span data-lang-en class="">Tailored specifically to your skill level and real-time wind/tide conditions.</span>
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- SPOT 1: KUALA CUT LAMPUUK -->
+                <div class="bg-white border-4 border-[#1B365D] shadow-[6px_6px_0px_#1B365D] overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="h-48 bg-[#1B365D] relative overflow-hidden border-b-2 border-[#1B365D]">
+                            <!-- RAW GITHUB LINK: KUALA CUT LAMPUUK (CR2 File) -->
+                            <img src="https://raw.githubusercontent.com/sunsetdansenja-arch/2NDDUMMY/main/adun%20assests/kuala%20cut%20lampuuk.CR2" alt="Kuala Cut Lampuuk" class="object-cover w-full h-full opacity-90 hover:scale-105 transition-transform">
+                            <span class="absolute top-3 left-3 bg-[#1B365D] text-white text-[9px] font-mono-code font-bold px-2.5 py-1 uppercase border border-white">Reef Break</span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-serif-editorial font-bold text-xl text-[#1B365D]">Kuala Cut Lampuuk</h3>
+                            <p class="text-xs text-[#2B2927] mt-2 leading-relaxed">
+                                <span class="hidden" data-lang-id>Spot ikonik dengan konsistensi ombak yang baik. Cocok untuk sesi menengah hingga pembentukan kestabilan berevolusi.</span>
+                                <span data-lang-en class="">An iconic spot with solid swell consistency. Perfect for intermediate sessions and honing wave control.</span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2 border-t-2 border-dashed border-[#1B365D]">
+                        <span class="text-[10px] font-mono-code text-[#D94E34] font-bold uppercase">Level: Beginner - Intermediate</span>
+                    </div>
+                </div>
+
+                <!-- SPOT 2: CEMENT FACTORY -->
+                <div class="bg-white border-4 border-[#1B365D] shadow-[6px_6px_0px_#1B365D] overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="h-48 bg-[#1B365D] relative overflow-hidden border-b-2 border-[#1B365D]">
+                            <!-- RAW GITHUB LINK: CEMENT FACTORY -->
+                            <img src="https://raw.githubusercontent.com/sunsetdansenja-arch/2NDDUMMY/main/adun%20assests/cement%20factory.jpeg" alt="Cement Factory Beach" class="object-cover w-full h-full opacity-90 hover:scale-105 transition-transform">
+                            <span class="absolute top-3 left-3 bg-[#D94E34] text-white text-[9px] font-mono-code font-bold px-2.5 py-1 uppercase border border-white">Beach Break</span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-serif-editorial font-bold text-xl text-[#1B365D]">Cement Factory</h3>
+                            <p class="text-xs text-[#2B2927] mt-2 leading-relaxed">
+                                <span class="hidden" data-lang-id>Dasar pasir yang aman, ideal untuk pemula yang baru pertama kali berdiri di atas papan selancar.</span>
+                                <span data-lang-en class="">A safe sandy bottom break, ideal for absolute beginners standing up on a surfboard for the first time.</span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2 border-t-2 border-dashed border-[#1B365D]">
+                        <span class="text-[10px] font-mono-code text-[#D94E34] font-bold uppercase">Level: First-Time Beginner</span>
+                    </div>
+                </div>
+
+                <!-- SPOT 3: SANEY BEACH -->
+                <div class="bg-white border-4 border-[#1B365D] shadow-[6px_6px_0px_#1B365D] overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="h-48 bg-[#1B365D] relative overflow-hidden border-b-2 border-[#1B365D]">
+                            <!-- RAW GITHUB LINK: SANEY BEACH -->
+                            <img src="https://raw.githubusercontent.com/sunsetdansenja-arch/2NDDUMMY/main/adun%20assests/saney.jpeg" alt="Saney Beach" class="object-cover w-full h-full opacity-90 hover:scale-105 transition-transform">
+                            <span class="absolute top-3 left-3 bg-[#1B365D] text-white text-[9px] font-mono-code font-bold px-2.5 py-1 uppercase border border-white">Beach Break</span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-serif-editorial font-bold text-xl text-[#1B365D]">Saney Beach</h3>
+                            <p class="text-xs text-[#2B2927] mt-2 leading-relaxed">
+                                <span class="hidden" data-lang-id>Pemandangan eksotis dengan dinding ombak panjang. Destinasi favorit untuk paket Surf Trip.</span>
+                                <span data-lang-en class="">Exotic scenic backdrop with long peeling wave walls. A top favorite destination for day surf trips.</span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2 border-t-2 border-dashed border-[#1B365D]">
+                        <span class="text-[10px] font-mono-code text-[#D94E34] font-bold uppercase">Level: All Levels (Trip Option)</span>
+                    </div>
+                </div>
+
+                <!-- SPOT 4: ACEH JAYA & CUSTOM TRIP -->
+                <div class="bg-white border-4 border-[#1B365D] shadow-[6px_6px_0px_#1B365D] overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="h-48 bg-[#1B365D] relative overflow-hidden border-b-2 border-[#1B365D]">
+                            <!-- RAW GITHUB LINK: ACEH JAYA DAN CUSTOM TRIP -->
+                            <img src="https://raw.githubusercontent.com/sunsetdansenja-arch/2NDDUMMY/main/adun%20assests/aceh%20jaya%20dan%20custom%20trip.jpeg" alt="Aceh Jaya & Custom Trip" class="object-cover w-full h-full opacity-90 hover:scale-105 transition-transform" style="object-position: center 70%;">
+                            <span class="absolute top-3 left-3 bg-[#D94E34] text-white text-[9px] font-mono-code font-bold px-2.5 py-1 uppercase border border-white">Custom Secret Breaks</span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-serif-editorial font-bold text-xl text-[#1B365D]">Aceh Jaya & Custom Trip</h3>
+                            <p class="text-xs text-[#2B2927] mt-2 leading-relaxed">
+                                <span class="hidden" data-lang-id>Eksplorasi ombak tersembunyi di pesisir Aceh Jaya sesuai dengan permintaan rombongan.</span>
+                                <span data-lang-en class="">Explore uncrowded secret wave breaks along the scenic coast of Aceh Jaya tailored to your group.</span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2 border-t-2 border-dashed border-[#1B365D]">
+                        <span class="text-[10px] font-mono-code text-[#D94E34] font-bold uppercase">Level: Custom Itinerary</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONSULTATION SECTION -->
+    <section id="consultation" class="py-20 relative bg-[#F5F2EB]">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-[#1B365D] text-[#F5F2EB] p-8 sm:p-14 border-4 border-[#1B365D] shadow-[12px_12px_0px_#D94E34] relative overflow-hidden">
+                <div class="absolute -right-12 -bottom-12 text-[#F5F2EB]/10 font-serif-editorial font-black text-9xl pointer-events-none select-none">
+                    ADON
+                </div>
+
+                <div class="relative z-10 text-center space-y-6">
+                    <span class="inline-block bg-[#D94E34] text-white text-[10px] font-mono-code uppercase tracking-widest px-4 py-1.5 font-bold border border-white">
+                        DIRECT CONSULTATION
+                    </span>
+
+                    <h2 class="text-3xl sm:text-5xl font-serif-editorial font-bold leading-tight">
+                        <span class="hidden" data-lang-id>Butuh Custom Itinerary atau Diskusi Ombak?</span>
+                        <span data-lang-en class="">Need a Custom Itinerary or Wave Check?</span>
+                    </h2>
+
+                    <p class="text-xs sm:text-sm text-[#F5F2EB]/90 max-w-2xl mx-auto leading-relaxed font-medium">
+                        <span class="hidden" data-lang-id>Konsultasikan jadwal kedatangan Anda, jumlah rombongan, atau kondisi pasang surut air laut Aceh secara langsung *person-to-person* bersama Coach Adon.</span>
+                        <span data-lang-en class="">Discuss your trip dates, group size, or real-time ocean swell conditions in Aceh directly 1-on-1 with Coach Adon.</span>
+                    </p>
+
+                    <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <a id="btn-consultation-wa" href="https://wa.me/6281360418440?text=Halo%20Lampuuk%20Surf%20School,%20saya%20ingin%20konsultasi%20custom%20trip%20/%20rombongan" target="_blank" class="w-full sm:w-auto bg-[#D94E34] text-white px-8 py-4 font-mono-code font-bold uppercase text-xs tracking-widest hover:bg-white hover:text-[#1B365D] transition-all border-2 border-white shadow-[4px_4px_0px_#1B365D] flex items-center justify-center space-x-3">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span class="hidden" data-lang-id>Konsultasi Langsung (WhatsApp)</span>
+                            <span data-lang-en class="">Direct WhatsApp Consult</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#1B365D] text-[#F5F2EB] border-t-8 border-[#D94E34] py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center border-b-2 border-dashed border-white/20 pb-8 gap-6">
+                <div>
+                    <span class="font-serif-editorial text-3xl font-bold block text-[#F5F2EB]">LAMPUUK SURF SCHOOL</span>
+                    <span class="text-xs text-[#F5F2EB]/70 font-mono-code">The First Surf School in Aceh • Est. 2011</span>
+                </div>
+                <div class="flex space-x-6 text-xs font-mono-code font-bold uppercase text-[#F5F2EB]/90">
+                    <a href="#about" class="hover:text-[#D94E34]">About</a>
+                    <a href="#services" class="hover:text-[#D94E34]">Rates</a>
+                    <a href="#spots" class="hover:text-[#D94E34]">Spots</a>
+                    <a href="#consultation" class="hover:text-[#D94E34]">Contact</a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-[11px] text-[#F5F2EB]/60 font-mono-code">
+                <p>&copy; 2011-2026 LAMPUUK SURF SCHOOL. Lead Coach: Adon (+62 813-6041-8440).</p>
+                <p class="mt-2 sm:mt-0">Design & Code Architecture: UI Steward Engine</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT HANDLER -->
+    <script>
+        let currentLang = 'en';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+
+            const btnId = document.getElementById('btn-lang-id');
+            const btnEn = document.getElementById('btn-lang-en');
+            const modeIndicator = document.getElementById('mode-indicator-text');
+            const cardWeekly = document.getElementById('card-weekly-package');
+            
+            // Elements
+            const idElements = document.querySelectorAll('[data-lang-id]');
+            const enElements = document.querySelectorAll('[data-lang-en]');
+
+            // Dynamic Price Fields
+            const priceSingle = document.getElementById('price-lesson-single');
+            const subSingle = document.getElementById('sub-lesson-single');
+            const priceTripA = document.getElementById('price-trip-a');
+            const priceTripB = document.getElementById('price-trip-b');
+
+            // Dynamic CTA Links
+            const btnSingle = document.getElementById('btn-book-single');
+            const btnTripA = document.getElementById('btn-book-trip-a');
+            const btnTripB = document.getElementById('btn-book-trip-b');
+
+            if (lang === 'id') {
+                btnId.className = "px-3 py-1 text-xs font-mono-code font-bold transition-all bg-[#1B365D] text-white shadow-sm";
+                btnEn.className = "px-3 py-1 text-xs font-mono-code font-bold transition-all text-[#1B365D] hover:text-[#D94E34]";
+
+                idElements.forEach(el => el.classList.remove('hidden'));
+                enElements.forEach(el => el.classList.add('hidden'));
+
+                modeIndicator.innerText = "MODE LOKAL (IDR)";
+
+                if (cardWeekly) cardWeekly.classList.remove('hidden');
+
+                priceSingle.innerText = "Rp 300.000";
+                subSingle.innerText = "/ sesi (Tarif Lokal)";
+                priceTripA.innerText = "Rp 500.000";
+                priceTripB.innerText = "Rp 800.000";
+
+                btnSingle.href = "https://wa.me/6281360418440?text=Halo%20Lampuuk%20Surf%20School,%20saya%20mau%20booking%20Local%20Single%20Session%20(Rp300.000)";
+                btnTripA.href = "https://wa.me/6281360418440?text=Halo%20Lampuuk%20Surf%20School,%20saya%20mau%20booking%20Surf%20Trip%20Option%20A%20Local%20(Rp500.000)";
+                btnTripB.href = "https://wa.me/6281360418440?text=Halo%20Lampuuk%20Surf%20School,%20saya%20mau%20booking%20Surf%20Trip%20Option%20B%20Local%20(Rp800.000)";
+
+            } else {
+                btnEn.className = "px-3 py-1 text-xs font-mono-code font-bold transition-all bg-[#1B365D] text-white shadow-sm";
+                btnId.className = "px-3 py-1 text-xs font-mono-code font-bold transition-all text-[#1B365D] hover:text-[#D94E34]";
+
+                enElements.forEach(el => el.classList.remove('hidden'));
+                idElements.forEach(el => el.classList.add('hidden'));
+
+                modeIndicator.innerText = "TOURIST MODE (EN)";
+
+                if (cardWeekly) cardWeekly.classList.add('hidden');
+
+                priceSingle.innerText = "Rp 400.000";
+                subSingle.innerText = "/ session (Tourist Rate)";
+                priceTripA.innerText = "Rp 500.000";
+                priceTripB.innerText = "Rp 900.000";
+
+                btnSingle.href = "https://wa.me/6281360418440?text=Hi%20Lampuuk%20Surf%20School,%20I%20would%20like%20to%20book%20a%20Tourist%20Session%20(Rp400.000)";
+                btnTripA.href = "https://wa.me/6281360418440?text=Hi%20Lampuuk%20Surf%20School,%20I%20would%20like%20to%20book%20a%20Tourist%20Surf%20Trip%20Option%20A%20(Rp500.000)";
+                btnTripB.href = "https://wa.me/6281360418440?text=Hi%20Lampuuk%20Surf%20School,%20I%20would%20like%20to%20book%20a%20Tourist%20Surf%20Trip%20Option%20B%20(Rp900.000)";
+            }
+        }
+
+        // Apply English immediately before the browser paints the completed page.
+        setLanguage('en');
+    </script>
 </body>
 </html>
