@@ -67,7 +67,16 @@ if(treatmentBaModal){
  const render=()=>{const item=treatmentBaImages[index];image.src=item.src;image.alt='Dokumentasi PicoWay — '+item.name;count.textContent=String(index+1).padStart(2,'0')+' / '+String(treatmentBaImages.length).padStart(2,'0');filename.textContent=item.name};
  const open=()=>{lastFocus=document.activeElement;index=0;render();treatmentBaModal.classList.add('is-open');treatmentBaModal.setAttribute('aria-hidden','false');document.body.classList.add('treatment-ba-open');const close=treatmentBaModal.querySelector('.treatment-ba-close');if(close)close.focus()};
  const close=()=>{treatmentBaModal.classList.remove('is-open');treatmentBaModal.setAttribute('aria-hidden','true');document.body.classList.remove('treatment-ba-open');if(lastFocus)lastFocus.focus()};
- document.querySelectorAll('[data-before-after-trigger]').forEach(card=>card.addEventListener('click',e=>{e.preventDefault();open()}));
+ document.querySelectorAll('[data-before-after-trigger]').forEach(card=>{
+  card.addEventListener('click',e=>{
+   if(e.target.closest('.service-arrow'))return;
+   open();
+  });
+  card.addEventListener('keydown',e=>{
+   if(e.target.closest('.service-arrow'))return;
+   if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}
+  });
+ });
  document.getElementById('treatmentBaPrev').addEventListener('click',()=>{index=(index+treatmentBaImages.length-1)%treatmentBaImages.length;render()});
  document.getElementById('treatmentBaNext').addEventListener('click',()=>{index=(index+1)%treatmentBaImages.length;render()});
  closeButtons.forEach(button=>button.addEventListener('click',close));
