@@ -49,38 +49,80 @@ if(offerTrigger&&offerPopup){
 }
 
 
-// Treatment card before/after trial — PicoWay gallery
+// Treatment card galleries — open only when that treatment has verified matching assets.
 const treatmentBaModal=document.getElementById('treatmentBeforeAfter');
 if(treatmentBaModal){
- const treatmentBaImages=[
-  {src:'https://res.cloudinary.com/naqr1mob/image/upload/v1796611211/treatment_before_after.jpg',name:'treatment_before_after.jpg'},
-  {src:'https://res.cloudinary.com/naqr1mob/image/upload/v1796611211/rutin_treatment_facial.jpg',name:'rutin_treatment_facial.jpg'},
-  {src:'https://res.cloudinary.com/naqr1mob/image/upload/v1796611209/acne_skin_journey.jpg',name:'acne_skin_journey.jpg'},
-  {src:'https://res.cloudinary.com/naqr1mob/image/upload/v1796611209/acne_skin_before_after.jpg',name:'acne_skin_before_after.jpg'},
-  {src:'https://res.cloudinary.com/naqr1mob/image/upload/v1796611209/facial_treatment_rutin.jpg',name:'facial_treatment_rutin.jpg'},
-  {src:'https://res.cloudinary.com/naqr1mob/image/upload/v1796611209/treatment_hempas_bekas_jerawat.jpg',name:'treatment_hempas_bekas_jerawat.jpg'},
-  {src:'https://res.cloudinary.com/naqr1mob/image/upload/v1796611208/treatment_di_klinik_proderma.jpg',name:'treatment_di_klinik_proderma.jpg'},
-  {src:'https://res.cloudinary.com/naqr1mob/image/upload/v1796611208/treatment_bye_bye_flek.jpg',name:'treatment_bye_bye_flek.jpg'}
- ];
- const image=document.getElementById('treatmentBaImage'),count=document.getElementById('treatmentBaCount'),filename=document.getElementById('treatmentBaFilename');
- const closeButtons=treatmentBaModal.querySelectorAll('[data-ba-close]');let index=0,lastFocus=null;
- const render=()=>{const item=treatmentBaImages[index];image.src=item.src;image.alt='Dokumentasi PicoWay — '+item.name;count.textContent=String(index+1).padStart(2,'0')+' / '+String(treatmentBaImages.length).padStart(2,'0');filename.textContent=item.name};
- const open=()=>{lastFocus=document.activeElement;index=0;render();treatmentBaModal.classList.add('is-open');treatmentBaModal.setAttribute('aria-hidden','false');document.body.classList.add('treatment-ba-open');const close=treatmentBaModal.querySelector('.treatment-ba-close');if(close)close.focus()};
- const close=()=>{treatmentBaModal.classList.remove('is-open');treatmentBaModal.setAttribute('aria-hidden','true');document.body.classList.remove('treatment-ba-open');if(lastFocus)lastFocus.focus()};
- document.querySelectorAll('[data-before-after-trigger]').forEach(card=>{
-  card.addEventListener('click',e=>{
-   if(e.target.closest('.service-arrow'))return;
-   open();
-  });
+ const treatmentBaGalleries={"picoway":[["https://res.cloudinary.com/naqr1mob/image/upload/v1796611210/picoway.jpg","picoway.jpg"],["https://res.cloudinary.com/naqr1mob/image/upload/v1796611210/bright_beauty_picoway.jpg","bright_beauty_picoway.jpg"],["https://res.cloudinary.com/naqr1mob/image/upload/v1796611208/treatment_bye_bye_flek.jpg","treatment_bye_bye_flek.jpg"]],"prolift":[["https://res.cloudinary.com/naqr1mob/image/upload/v1796611211/prolift_signature.jpg","prolift_signature.jpg"],["https://res.cloudinary.com/naqr1mob/image/upload/v1796611210/prolift_signature_mpt.jpg","prolift_signature_mpt.jpg"],["https://res.cloudinary.com/naqr1mob/image/upload/v1796611209/before_after_prilift_signature_mpt.jpg","before_after_prilift_signature_mpt.jpg"]],"facial":[["https://res.cloudinary.com/naqr1mob/image/upload/v1796611211/rutin_treatment_facial.jpg","rutin_treatment_facial.jpg"],["https://res.cloudinary.com/naqr1mob/image/upload/v1796611209/facial_treatment_rutin.jpg","facial_treatment_rutin.jpg"]],"acne":[["https://res.cloudinary.com/naqr1mob/image/upload/v1796611209/acne_skin_journey.jpg","acne_skin_journey.jpg"],["https://res.cloudinary.com/naqr1mob/image/upload/v1796611209/acne_skin_before_after.jpg","acne_skin_before_after.jpg"]],"peeling":[["https://res.cloudinary.com/naqr1mob/image/upload/v1796611209/treatment_hempas_bekas_jerawat.jpg","treatment_hempas_bekas_jerawat.jpg"]],"filler":[["https://res.cloudinary.com/naqr1mob/image/upload/v1796611210/filler_eropa_dagu_dan_hidung.jpg","filler_eropa_dagu_dan_hidung.jpg"],["https://res.cloudinary.com/naqr1mob/image/upload/v1796611208/treatment_filler_eropa.jpg","treatment_filler_eropa.jpg"]],"eksisi":[["https://res.cloudinary.com/naqr1mob/image/upload/v1796611208/before_after_eksisi_punch.jpg","before_after_eksisi_punch.jpg"]]};
+ const treatmentBaTitles={
+  picoway:'PicoWay Laser — Bright Beauty PicoWay',
+  prolift:'Ultraformer MPT — Prolift Signature',
+  facial:'Signature Facial',
+  acne:'Acne Facial',
+  peeling:'Peeling Acne',
+  filler:'Filler',
+  eksisi:'Tindakan bedah & prosedur tertentu'
+ };
+ const treatmentBaDescriptions={
+  picoway:'Dokumentasi perbandingan untuk perawatan pigmentasi dan peremajaan kulit.',
+  prolift:'Dokumentasi perbandingan untuk perawatan lifting dan kontur wajah.',
+  facial:'Dokumentasi perbandingan untuk perawatan facial rutin.',
+  acne:'Dokumentasi perjalanan perawatan kulit berjerawat.',
+  peeling:'Dokumentasi perawatan untuk membantu menangani bekas jerawat.',
+  filler:'Dokumentasi perbandingan filler area wajah.',
+  eksisi:'Dokumentasi sebelum dan sesudah tindakan eksisi punch.'
+ };
+ const image=document.getElementById('treatmentBaImage');
+ const count=document.getElementById('treatmentBaCount');
+ const filename=document.getElementById('treatmentBaFilename');
+ const title=document.getElementById('treatmentBaTitle');
+ const description=document.getElementById('treatmentBaDescription');
+ const prev=document.getElementById('treatmentBaPrev');
+ const next=document.getElementById('treatmentBaNext');
+ const closeButtons=treatmentBaModal.querySelectorAll('[data-ba-close]');
+ let activeGallery=[],index=0,lastFocus=null;
+ const render=()=>{
+  const item=activeGallery[index];if(!item)return;
+  image.src=item[0];image.alt='Dokumentasi '+(title.textContent||'Before & After')+' — '+item[1];
+  count.textContent=String(index+1).padStart(2,'0')+' / '+String(activeGallery.length).padStart(2,'0');
+  filename.textContent=item[1];
+  const multiple=activeGallery.length>1;
+  prev.hidden=!multiple;next.hidden=!multiple;
+ };
+ const open=(card)=>{
+  const key=card.dataset.galleryKey;
+  const gallery=treatmentBaGalleries[key];
+  if(!gallery||!gallery.length)return;
+  activeGallery=gallery;index=0;lastFocus=card;
+  title.textContent=treatmentBaTitles[key]||'Before & After';
+  description.textContent=treatmentBaDescriptions[key]||'Dokumentasi hasil perawatan.';
+  render();treatmentBaModal.classList.add('is-open');
+  treatmentBaModal.setAttribute('aria-hidden','false');
+  document.body.classList.add('treatment-ba-open');
+  const close=treatmentBaModal.querySelector('.treatment-ba-close');if(close)close.focus();
+ };
+ const close=()=>{
+  treatmentBaModal.classList.remove('is-open');
+  treatmentBaModal.setAttribute('aria-hidden','true');
+  document.body.classList.remove('treatment-ba-open');
+  image.removeAttribute('src');
+  if(lastFocus)lastFocus.focus();
+ };
+ document.querySelectorAll('.service-category-list [data-gallery-key]').forEach(card=>{
+  card.addEventListener('click',e=>{if(e.target.closest('.service-arrow'))return;open(card)});
   card.addEventListener('keydown',e=>{
    if(e.target.closest('.service-arrow'))return;
-   if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}
+   if(e.key==='Enter'||e.key===' '){e.preventDefault();open(card)}
   });
  });
- document.getElementById('treatmentBaPrev').addEventListener('click',()=>{index=(index+treatmentBaImages.length-1)%treatmentBaImages.length;render()});
- document.getElementById('treatmentBaNext').addEventListener('click',()=>{index=(index+1)%treatmentBaImages.length;render()});
+ prev.addEventListener('click',()=>{if(activeGallery.length<2)return;index=(index+activeGallery.length-1)%activeGallery.length;render()});
+ next.addEventListener('click',()=>{if(activeGallery.length<2)return;index=(index+1)%activeGallery.length;render()});
  closeButtons.forEach(button=>button.addEventListener('click',close));
- document.addEventListener('keydown',e=>{if(!treatmentBaModal.classList.contains('is-open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight'){index=(index+1)%treatmentBaImages.length;render()}if(e.key==='ArrowLeft'){index=(index+treatmentBaImages.length-1)%treatmentBaImages.length;render()}});
+ document.addEventListener('keydown',e=>{
+  if(!treatmentBaModal.classList.contains('is-open'))return;
+  if(e.key==='Escape')close();
+  if(e.key==='ArrowRight'&&activeGallery.length>1){index=(index+1)%activeGallery.length;render()}
+  if(e.key==='ArrowLeft'&&activeGallery.length>1){index=(index+activeGallery.length-1)%activeGallery.length;render()}
+ });
 }
 
 })();
