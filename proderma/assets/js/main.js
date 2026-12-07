@@ -61,7 +61,7 @@ if(treatmentBaModal){
   {src:'https://res.cloudinary.com/naqr1mob/image/upload/v1796611209/treatment_hempas_bekas_jerawat.jpg',name:'treatment_hempas_bekas_jerawat.jpg'},
   {src:'https://res.cloudinary.com/naqr1mob/image/upload/v1796611208/treatment_di_klinik_proderma.jpg',name:'treatment_di_klinik_proderma.jpg'},
   {src:'https://res.cloudinary.com/naqr1mob/image/upload/v1796611208/treatment_bye_bye_flek.jpg',name:'treatment_bye_bye_flek.jpg'}
-
+ ];
  const image=document.getElementById('treatmentBaImage'),count=document.getElementById('treatmentBaCount'),filename=document.getElementById('treatmentBaFilename');
  const closeButtons=treatmentBaModal.querySelectorAll('[data-ba-close]');let index=0,lastFocus=null;
  const render=()=>{const item=treatmentBaImages[index];image.src=item.src;image.alt='Dokumentasi PicoWay — '+item.name;count.textContent=String(index+1).padStart(2,'0')+' / '+String(treatmentBaImages.length).padStart(2,'0');filename.textContent=item.name};
