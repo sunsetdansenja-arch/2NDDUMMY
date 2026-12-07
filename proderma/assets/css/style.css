@@ -760,3 +760,8 @@ body.offer-open{overflow:hidden}
 .treatment-ba-controls button:hover{background:#20342b;color:#f6f2ed}
 body.treatment-ba-open{overflow:hidden}
 @media(max-width:520px){.treatment-ba-modal{padding:12px}.treatment-ba-panel{max-height:calc(100svh - 24px);padding:20px 14px;border-radius:16px}.treatment-ba-image-wrap img{max-height:64svh}.treatment-ba-heading h2{font-size:30px}}
+
+/* PicoWay trial card: card opens results; CTA remains a separate link */
+.service-category-list [data-before-after-trigger]{cursor:pointer}
+.service-category-list [data-before-after-trigger]:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.service-category-list [data-before-after-trigger] .service-arrow{cursor:pointer}
