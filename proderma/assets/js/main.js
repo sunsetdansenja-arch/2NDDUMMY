@@ -48,4 +48,25 @@ if(offerTrigger&&offerPopup){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&offerPopup.classList.contains('is-open'))closeOffer()});
 }
 
+
+// Treatment card before/after trial — PicoWay gallery
+const treatmentBaModal=document.getElementById('treatmentBeforeAfter');
+if(treatmentBaModal){
+ const treatmentBaImages=[
+  {src:'https://res.cloudinary.com/naqr1mob/image/upload/v1796611210/picoway.jpg',name:'picoway.jpg'},
+  {src:'https://res.cloudinary.com/naqr1mob/image/upload/v1796611209/bright_beauty_picoway.jpg',name:'bright_beauty_picoway.jpg'},
+  {src:'https://res.cloudinary.com/naqr1mob/image/upload/v1796611208/treatment_bye_bye_flek.jpg',name:'treatment_bye_bye_flek.jpg'}
+ ];
+ const image=document.getElementById('treatmentBaImage'),count=document.getElementById('treatmentBaCount'),filename=document.getElementById('treatmentBaFilename');
+ const closeButtons=treatmentBaModal.querySelectorAll('[data-ba-close]');let index=0,lastFocus=null;
+ const render=()=>{const item=treatmentBaImages[index];image.src=item.src;image.alt='Dokumentasi PicoWay — '+item.name;count.textContent=String(index+1).padStart(2,'0')+' / '+String(treatmentBaImages.length).padStart(2,'0');filename.textContent=item.name};
+ const open=()=>{lastFocus=document.activeElement;index=0;render();treatmentBaModal.classList.add('is-open');treatmentBaModal.setAttribute('aria-hidden','false');document.body.classList.add('treatment-ba-open');const close=treatmentBaModal.querySelector('.treatment-ba-close');if(close)close.focus()};
+ const close=()=>{treatmentBaModal.classList.remove('is-open');treatmentBaModal.setAttribute('aria-hidden','true');document.body.classList.remove('treatment-ba-open');if(lastFocus)lastFocus.focus()};
+ document.querySelectorAll('[data-before-after-trigger]').forEach(card=>card.addEventListener('click',e=>{e.preventDefault();open()}));
+ document.getElementById('treatmentBaPrev').addEventListener('click',()=>{index=(index+treatmentBaImages.length-1)%treatmentBaImages.length;render()});
+ document.getElementById('treatmentBaNext').addEventListener('click',()=>{index=(index+1)%treatmentBaImages.length;render()});
+ closeButtons.forEach(button=>button.addEventListener('click',close));
+ document.addEventListener('keydown',e=>{if(!treatmentBaModal.classList.contains('is-open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight'){index=(index+1)%treatmentBaImages.length;render()}if(e.key==='ArrowLeft'){index=(index+treatmentBaImages.length-1)%treatmentBaImages.length;render()}});
+}
+
 })();
