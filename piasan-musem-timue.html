@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10251f" />
+  <meta name="description" content="Selamat datang calon peserta kompetisi surfing Piasan Musem Timue. Pilih kategori berdasarkan pengalaman berselancar." />
+  <title>Piasan Musem Timue — Surf Competition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; --ink:#f4f2e9; --muted:#b8c4bb; --lime:#d5e66b; --deep:#10251f; }
+    * { box-sizing:border-box; }
+    html { min-height:100%; }
+    body {
+      margin:0; min-height:100vh; color:var(--ink); font-family:"DM Sans",sans-serif;
+      background:#10251f;
+      background-image:linear-gradient(180deg,rgba(7,20,17,.32),rgba(7,20,17,.88)),url("https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=2200&q=85");
+      background-size:cover; background-position:center;
+      display:flex; align-items:center; justify-content:center; padding:32px 20px;
+    }
+    .page { width:min(100%,760px); text-align:center; position:relative; }
+    .eyebrow { display:inline-flex; align-items:center; gap:10px; color:var(--lime); font-size:11px; font-weight:700; letter-spacing:.24em; text-transform:uppercase; }
+    .eyebrow:before,.eyebrow:after { content:""; width:26px; height:1px; background:currentColor; opacity:.7; }
+    h1 { margin:26px 0 18px; font-family:Manrope,sans-serif; font-size:clamp(42px,8vw,78px); line-height:.98; letter-spacing:-.065em; font-weight:800; }
+    h1 span { color:var(--lime); }
+    .intro { max-width:550px; margin:0 auto; color:#e0e7df; font-size:clamp(15px,2vw,18px); line-height:1.75; }
+    .divider { width:42px; height:2px; background:var(--lime); margin:30px auto; }
+    .question { margin:0 0 16px; font-family:Manrope,sans-serif; font-size:13px; letter-spacing:.13em; text-transform:uppercase; font-weight:800; }
+    .choices { display:grid; gap:12px; width:min(100%,490px); margin:0 auto; }
+    .choice {
+      min-height:76px; padding:17px 22px; border:1px solid rgba(255,255,255,.3); border-radius:5px;
+      display:flex; align-items:center; justify-content:space-between; gap:16px; text-align:left;
+      color:var(--ink); text-decoration:none; background:rgba(12,34,28,.62); backdrop-filter:blur(12px);
+      transition:transform .2s ease,background .2s ease,border-color .2s ease;
+    }
+    .choice:hover { transform:translateY(-3px); background:rgba(213,230,107,.14); border-color:var(--lime); }
+    .choice.primary { background:var(--lime); color:#17271f; border-color:var(--lime); }
+    .choice.primary:hover { background:#e3ef91; }
+    .choice small { display:block; margin-bottom:5px; font-size:10px; letter-spacing:.16em; text-transform:uppercase; opacity:.72; font-weight:700; }
+    .choice strong { display:block; font-family:Manrope,sans-serif; font-size:16px; font-weight:800; }
+    .arrow { font-size:22px; line-height:1; }
+    .foot { margin-top:36px; color:rgba(235,241,232,.65); font-size:10px; letter-spacing:.2em; text-transform:uppercase; }
+    @media (max-width:480px) { body{padding:24px 18px;} h1{margin-top:22px;} .choice{min-height:72px;padding:15px 17px;} }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after{transition:none!important;} }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="eyebrow">Piasan Musem Timue</div>
+    <h1>WELCOME,<br><span>FUTURE</span> SURFERS.</h1>
+    <p class="intro">Selamat datang, calon peserta kompetisi surfing Piasan Musem Timue. Senang menyambut semangat dan keberanianmu untuk menjadi bagian dari kompetisi ini.</p>
+    <div class="divider"></div>
+    <p class="question">Sudah berapa lama kamu berselancar?</p>
+    <nav class="choices" aria-label="Pilih kategori pengalaman berselancar">
+      <a class="choice primary" href="https://forms.gle/VwywTdNQJrZ2Y8QU7" target="_blank" rel="noopener noreferrer">
+        <span><small>Pengalaman berselancar</small><strong>Lebih dari 5 tahun</strong></span><span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="choice" href="https://forms.gle/Q7eYeupcT5CfGUnp9" target="_blank" rel="noopener noreferrer">
+        <span><small>Pengalaman berselancar</small><strong>Di bawah 5 tahun</strong></span><span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </nav>
+    <p class="foot">Ride with respect · Respect the ocean</p>
+  </main>
+</body>
+</html>
