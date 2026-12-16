@@ -27,6 +27,13 @@
     h1 span { color:var(--lime); }
     .intro { max-width:550px; margin:0 auto; color:#e0e7df; font-size:clamp(15px,2vw,18px); line-height:1.75; }
     .divider { width:42px; height:2px; background:var(--lime); margin:30px auto; }
+    .countdown { width:min(100%,490px); margin:28px auto 8px; padding:20px 18px 22px; border:1px solid rgba(213,230,107,.42); border-radius:5px; background:rgba(9,29,24,.62); backdrop-filter:blur(12px); }
+    .countdown-title { margin:0 0 16px; color:var(--lime); font-family:Manrope,sans-serif; font-size:12px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; }
+    .timer { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+    .time-unit strong { display:block; font-family:Manrope,sans-serif; font-size:clamp(28px,6vw,42px); line-height:1; font-weight:800; font-variant-numeric:tabular-nums; }
+    .time-unit span { display:block; margin-top:8px; color:var(--muted); font-size:9px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; }
+    .countdown-note { margin:15px 0 0; color:rgba(235,241,232,.72); font-size:11px; letter-spacing:.08em; }
+
     .question { margin:0 0 16px; font-family:Manrope,sans-serif; font-size:13px; letter-spacing:.13em; text-transform:uppercase; font-weight:800; }
     .choices { display:grid; gap:12px; width:min(100%,490px); margin:0 auto; }
     .choice {
@@ -51,6 +58,16 @@
     <div class="eyebrow">Piasan Musem Timue</div>
     <h1>WELCOME,<br><span>SURFERS.</span></h1>
     <p class="intro">Selamat datang, calon peserta kompetisi surfing Piasan Musem Timue. Senang menyambut semangat dan keberanianmu untuk menjadi bagian dari kompetisi ini.</p>
+    <section class="countdown" aria-label="Countdown menuju Hari-H">
+      <h2 class="countdown-title">Menuju Hari-H</h2>
+      <div class="timer" id="countdown" role="timer" aria-live="off">
+        <div class="time-unit"><strong id="days">00</strong><span>Hari</span></div>
+        <div class="time-unit"><strong id="hours">00</strong><span>Jam</span></div>
+        <div class="time-unit"><strong id="minutes">00</strong><span>Menit</span></div>
+        <div class="time-unit"><strong id="seconds">00</strong><span>Detik</span></div>
+      </div>
+      <p class="countdown-note" id="countdown-note">25 Desember 2026 · 01.00 WIB</p>
+    </section>
     <div class="divider"></div>
     <p class="question">Sudah berapa lama kamu berselancar?</p>
     <nav class="choices" aria-label="Pilih kategori pengalaman berselancar">
@@ -63,5 +80,40 @@
     </nav>
     <p class="foot">Ride with respect · Respect the ocean</p>
   </main>
+  <script>
+    // Target waktu: 25 Desember 2026, pukul 01.00 WIB (UTC+7).
+    const targetTime = new Date("2026-12-25T01:00:00+07:00").getTime();
+    const countdownFields = {
+      days: document.getElementById("days"),
+      hours: document.getElementById("hours"),
+      minutes: document.getElementById("minutes"),
+      seconds: document.getElementById("seconds")
+    };
+    const countdownNote = document.getElementById("countdown-note");
+
+    function updateCountdown() {
+      const remaining = targetTime - Date.now();
+
+      if (remaining <= 0) {
+        Object.values(countdownFields).forEach((field) => field.textContent = "00");
+        countdownNote.textContent = "HARI-H TELAH TIBA · 25 DESEMBER 2026";
+        clearInterval(countdownInterval);
+        return;
+      }
+
+      const days = Math.floor(remaining / 86400000);
+      const hours = Math.floor((remaining % 86400000) / 3600000);
+      const minutes = Math.floor((remaining % 3600000) / 60000);
+      const seconds = Math.floor((remaining % 60000) / 1000);
+
+      countdownFields.days.textContent = String(days).padStart(2, "0");
+      countdownFields.hours.textContent = String(hours).padStart(2, "0");
+      countdownFields.minutes.textContent = String(minutes).padStart(2, "0");
+      countdownFields.seconds.textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    const countdownInterval = setInterval(updateCountdown, 1000);
+  </script>
 </body>
 </html>
