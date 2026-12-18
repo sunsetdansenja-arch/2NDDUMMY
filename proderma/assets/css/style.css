@@ -668,11 +668,12 @@ body.offer-open{overflow:hidden}
 }
 
 
-/* Footer section headings — doubled in size */
+/* Footer section headings — oversized display scale */
 .footer-col h3{
- font-size:22px;
- letter-spacing:.2em;
- margin:5px 0 24px;
+ font-size:36px;
+ line-height:1.05;
+ letter-spacing:.16em;
+ margin:5px 0 28px;
 }
 .footer-col a,.footer-col p{
  font-size:15px;
@@ -680,16 +681,16 @@ body.offer-open{overflow:hidden}
  margin:0 0 12px;
 }
 @media(max-width:850px){
- .footer-col h3{font-size:22px;margin-bottom:20px}
+ .footer-col h3{font-size:34px;margin-bottom:24px}
  .footer-col a,.footer-col p{font-size:15px;margin-bottom:11px}
 }
 @media(max-width:520px){
- .footer-col h3{font-size:22px;margin-bottom:16px}
+ .footer-col h3{font-size:30px;margin-bottom:20px}
  .footer-col a,.footer-col p{font-size:14px;line-height:1.8;margin-bottom:9px}
 }
-/* Find Us map label heading — doubled */
-.map-tag small{font-size:20px;letter-spacing:.15em;margin-bottom:9px}
-@media(max-width:520px){.map-tag small{font-size:18px}}
+/* Find Us map label heading — oversized */
+.map-tag small{font-size:24px;line-height:1.1;letter-spacing:.15em;margin-bottom:12px}
+@media(max-width:520px){.map-tag small{font-size:20px}}
 
 
 /* Find Us refinement: larger visit copy and centered map label */
@@ -708,7 +709,7 @@ body.offer-open{overflow:hidden}
  padding:22px 28px;
  text-align:left;
 }
-.map-tag small{font-size:10px;margin-bottom:9px}
+.map-tag small{font-size:24px;line-height:1.1;margin-bottom:12px}
 .map-tag strong{font-size:clamp(29px,3.2vw,38px);line-height:1.12}
 @media(max-width:520px){
  .visit-copy>p{font-size:14px;line-height:1.9}
@@ -717,7 +718,7 @@ body.offer-open{overflow:hidden}
   width:calc(100% - 36px);max-width:none;
   padding:18px 21px;
  }
- .map-tag small{font-size:9px}
+ .map-tag small{font-size:20px}
  .map-tag strong{font-size:29px}
 }
 
