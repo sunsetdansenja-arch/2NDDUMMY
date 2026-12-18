@@ -668,9 +668,9 @@ body.offer-open{overflow:hidden}
 }
 
 
-/* Footer typography scale-up — reduce excess negative space */
+/* Footer section headings — doubled in size */
 .footer-col h3{
- font-size:11px;
+ font-size:22px;
  letter-spacing:.2em;
  margin:5px 0 24px;
 }
@@ -680,13 +680,16 @@ body.offer-open{overflow:hidden}
  margin:0 0 12px;
 }
 @media(max-width:850px){
- .footer-col h3{font-size:11px;margin-bottom:20px}
+ .footer-col h3{font-size:22px;margin-bottom:20px}
  .footer-col a,.footer-col p{font-size:15px;margin-bottom:11px}
 }
 @media(max-width:520px){
- .footer-col h3{font-size:11px;margin-bottom:16px}
+ .footer-col h3{font-size:22px;margin-bottom:16px}
  .footer-col a,.footer-col p{font-size:14px;line-height:1.8;margin-bottom:9px}
 }
+/* Find Us map label heading — doubled */
+.map-tag small{font-size:20px;letter-spacing:.15em;margin-bottom:9px}
+@media(max-width:520px){.map-tag small{font-size:18px}}
 
 
 /* Find Us refinement: larger visit copy and centered map label */
