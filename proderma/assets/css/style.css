@@ -769,3 +769,8 @@ body.treatment-ba-open{overflow:hidden}
 .service-category-list [data-gallery-key]{cursor:pointer}
 .service-category-list [data-gallery-key]:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .service-category-list [data-gallery-key] .service-arrow{cursor:pointer}
+
+/* Navigation labels doubled in size as requested */
+.header .navlinks a{font-size:24px}
+@media(max-width:850px){.header .navlinks a{font-size:22px}}
+@media(max-width:650px){.header .navlinks a{font-size:24px}}
