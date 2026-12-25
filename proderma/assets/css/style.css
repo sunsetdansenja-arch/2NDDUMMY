@@ -774,3 +774,59 @@ body.treatment-ba-open{overflow:hidden}
 .header .navlinks a{font-size:24px}
 @media(max-width:850px){.header .navlinks a{font-size:22px}}
 @media(max-width:650px){.header .navlinks a{font-size:24px}}
+
+
+/* Separate Before & After action from the treatment card surface */
+.services .service-category-list .service-row[data-gallery-key]{
+ cursor:default;
+}
+.services .service-category-list .service-row[data-gallery-key]:hover{
+ padding-inline:0;
+ background:transparent;
+}
+.services .service-category-list .service-actions{
+ display:flex;
+ align-items:center;
+ justify-content:flex-end;
+ gap:10px;
+}
+.services .service-category-list .service-actions .service-arrow,
+.services .service-category-list .service-actions .service-before-after{
+ min-height:36px;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ padding:0 17px;
+ border:1px solid var(--gold);
+ border-radius:999px;
+ background:var(--gold);
+ color:#111;
+ font:600 9px/1 var(--sans);
+ letter-spacing:.1em;
+ text-transform:uppercase;
+ white-space:nowrap;
+ cursor:pointer;
+}
+.services .service-category-list .service-actions .service-before-after{
+ background:transparent;
+ color:#8a7654;
+}
+.services .service-category-list .service-actions .service-before-after:hover{
+ background:var(--gold);
+ color:#111;
+}
+.services .service-category-list .service-actions .service-arrow:hover{
+ background:var(--ivory);
+ border-color:var(--ivory);
+ color:#111;
+}
+.services .service-category-list .service-actions button:focus-visible,
+.services .service-category-list .service-actions a:focus-visible{
+ outline:2px solid var(--gold);
+ outline-offset:3px;
+}
+@media(max-width:650px){
+ .services .service-category-list .service-actions{gap:7px}
+ .services .service-category-list .service-actions .service-arrow,
+ .services .service-category-list .service-actions .service-before-after{padding-inline:11px;font-size:8px;letter-spacing:.06em}
+}
