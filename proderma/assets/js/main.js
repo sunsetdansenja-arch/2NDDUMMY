@@ -107,12 +107,8 @@ if(treatmentBaModal){
   image.removeAttribute('src');
   if(lastFocus)lastFocus.focus();
  };
- document.querySelectorAll('.service-category-list [data-gallery-key]').forEach(card=>{
-  card.addEventListener('click',e=>{if(e.target.closest('.service-arrow'))return;open(card)});
-  card.addEventListener('keydown',e=>{
-   if(e.target.closest('.service-arrow'))return;
-   if(e.key==='Enter'||e.key===' '){e.preventDefault();open(card)}
-  });
+ document.querySelectorAll('.service-category-list [data-gallery-key] [data-ba-open]').forEach(button=>{
+  button.addEventListener('click',()=>open(button.closest('[data-gallery-key]')));
  });
  prev.addEventListener('click',()=>{if(activeGallery.length<2)return;index=(index+activeGallery.length-1)%activeGallery.length;render()});
  next.addEventListener('click',()=>{if(activeGallery.length<2)return;index=(index+1)%activeGallery.length;render()});
