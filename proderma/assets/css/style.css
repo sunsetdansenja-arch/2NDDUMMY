@@ -860,3 +860,8 @@ body.treatment-ba-open{overflow:hidden}
   letter-spacing:.06em;
  }
 }
+
+/* Header navigation typography reduced by 15% */
+.header .navlinks a{font-size:20.4px}
+@media(max-width:850px){.header .navlinks a{font-size:18.7px}}
+@media(max-width:650px){.header .navlinks a{font-size:20.4px}}
