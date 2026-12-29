@@ -921,3 +921,61 @@ body.treatment-ba-open{overflow:hidden}
  }
  .home-consult-cta.home-consult-offer .home-consult-arrow{font-size:17px}
 }
+
+
+/* Treatment cards: compact content spacing without sacrificing aligned actions */
+/* Let each grid row size itself to its content; cards in the same row remain equal-height. */
+.services .service-category-list{
+ grid-auto-rows:auto;
+ align-items:stretch;
+}
+.services .service-category-list .service-row{
+ height:100%;
+ min-height:0;
+ gap:12px;
+ padding:18px 18px!important;
+}
+.services .service-category-list .service-row:hover{
+ padding:18px 18px!important;
+}
+.services .service-category-list .service-row-copy{
+ gap:6px;
+}
+.services .service-category-list .service-row-copy p{
+ line-height:1.6;
+}
+.services .service-category-list .service-actions{
+ margin-top:auto;
+ gap:10px;
+}
+.services .service-category-list .service-actions .service-arrow,
+.services .service-category-list .service-actions .service-before-after{
+ min-height:34px;
+ padding-inline:14px;
+}
+@media(max-width:650px){
+ .services .service-category-list{
+  grid-auto-rows:auto;
+  gap:10px;
+ }
+ .services .service-category-list .service-row,
+ .services .service-category-list .service-row:hover{
+  height:auto;
+  min-height:0;
+  gap:11px;
+  padding:16px!important;
+ }
+ .services .service-category-list .service-row-copy{gap:5px}
+ .services .service-category-list .service-row-copy p{
+  line-height:1.55;
+ }
+ .services .service-category-list .service-actions{
+  margin-top:4px;
+  gap:8px;
+ }
+ .services .service-category-list .service-actions .service-arrow,
+ .services .service-category-list .service-actions .service-before-after{
+  min-height:33px;
+  padding-inline:12px;
+ }
+}
