@@ -887,3 +887,37 @@ body.treatment-ba-open{overflow:hidden}
   padding:14px 18px;
  }
 }
+
+
+/* Consultation offer: tighten internal whitespace while preserving breathing room */
+.home-consult-cta.home-consult-offer{
+ padding:12px 24px;
+ gap:14px;
+ line-height:1.25;
+}
+.home-consult-cta.home-consult-offer>span:first-child{
+ gap:3px;
+}
+.home-consult-cta.home-consult-offer small{
+ line-height:1.25;
+ letter-spacing:.105em;
+}
+.home-consult-cta.home-consult-offer .home-consult-arrow{
+ flex:0 0 auto;
+ margin-left:2px;
+ line-height:1;
+}
+@media(max-width:650px){
+ .home-consult-cta.home-consult-offer{
+  padding:11px 17px;
+  gap:11px;
+  font-size:9.5px;
+  line-height:1.25;
+ }
+ .home-consult-cta.home-consult-offer>span:first-child{gap:3px}
+ .home-consult-cta.home-consult-offer small{
+  font-size:7.5px;
+  letter-spacing:.09em;
+ }
+ .home-consult-cta.home-consult-offer .home-consult-arrow{font-size:17px}
+}
