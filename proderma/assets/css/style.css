@@ -865,3 +865,25 @@ body.treatment-ba-open{overflow:hidden}
 .header .navlinks a{font-size:20.4px}
 @media(max-width:850px){.header .navlinks a{font-size:18.7px}}
 @media(max-width:650px){.header .navlinks a{font-size:20.4px}}
+
+
+/* Homepage copy alignment and content-sized consultation offer */
+.hero-bottom p{
+ text-align:justify;
+ text-justify:inter-word;
+}
+.home-consult-cta.home-consult-offer{
+ width:max-content;
+ min-width:0;
+ max-width:calc(100vw - 36px);
+ padding:16px 24px;
+ gap:18px;
+}
+@media(max-width:650px){
+ .home-consult-cta.home-consult-offer{
+  width:max-content;
+  min-width:0;
+  max-width:calc(100vw - 32px);
+  padding:14px 18px;
+ }
+}
